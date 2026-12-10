@@ -1,6 +1,6 @@
 {
- "updated": "10 Dec 2026, 17:10 MVT",
- "fix": "IMD/MMS position ~12:45 MVT 10 Dec",
+ "updated": "10 Dec 2026, 18:00 MVT",
+ "fix": "JTWC 14:00 MVT · IMD track 10 Dec",
  "track": [
   {
    "la": 3.2,
@@ -13,53 +13,70 @@
   {
    "la": 1.5,
    "lo": 76.5,
-   "t": "Thu 5am · 450 km SE",
-   "dx": 12,
-   "dy": 4,
+   "t": "",
+   "dx": 10,
+   "dy": 16,
    "hideSmall": true
   },
   {
-   "la": 1.7,
-   "lo": 75.5,
-   "t": "Thu 1pm · 220 km E",
-   "dx": -20,
-   "dy": 32,
+   "la": 1.6,
+   "lo": 75.6,
+   "t": "",
+   "dx": 8,
+   "dy": 18,
+   "hideSmall": true
+  },
+  {
+   "la": 1.6,
+   "lo": 75,
+   "t": "Thu 2pm · 165 km E",
+   "dx": 10,
+   "dy": 30,
    "now": true
   },
   {
    "la": 2,
-   "lo": 73.45,
-   "t": "Fri am · over Laamu",
+   "lo": 73.5,
+   "t": "Fri 5am · Kadhdhoo",
    "dx": 10,
    "dy": -12,
    "fc": true
   },
   {
-   "la": 3,
-   "lo": 71.6,
-   "t": "Sun · weakening",
+   "la": 2.2,
+   "lo": 72.7,
+   "t": "",
    "dx": 4,
-   "dy": -16,
-   "a": "end",
+   "dy": 20,
    "fc": true
+  },
+  {
+   "la": 2.4,
+   "lo": 71.1,
+   "t": "Fri night · weaker",
+   "dx": 4,
+   "dy": -14,
+   "a": "end",
+   "fc": true,
+   "hideSmall": true
   }
  ],
  "countdown": [
   {
    "at": "2026-12-11T00:00:00+05:00",
-   "l": "Worst winds and seas begin (MET)"
+   "l": "Worst winds begin, Meemu to Laamu (MET)"
   },
   {
    "at": "2026-12-11T05:00:00+05:00",
-   "l": "Centre starts crossing (IMD window opens)"
+   "l": "Centre starts crossing, Thaa–Laamu (MET)"
   },
   {
    "at": "2026-12-11T12:00:00+05:00",
-   "l": "Crossing window closes (IMD)"
+   "l": "Crossing window closes (MET)"
   },
   {
    "at": "2026-12-11T18:00:00+05:00",
-   "l": "Worst conditions forecast to end (MET)"
+   "l": "Winds start to ease, Friday evening (IMD)"
   }
  ]
 }
