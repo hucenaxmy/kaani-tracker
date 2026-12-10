@@ -74,6 +74,46 @@ a{color:inherit}
 </header>
 
 <style>
+.now{background:light-dark(#e2eeeb,#0a2427)}
+.nowh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;margin-bottom:14px}
+.nowh h2{margin:0}
+.nowh span{font-size:13px;color:var(--soft)}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.wc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center}
+.wc svg{width:38px;height:38px;grid-row:span 2}
+.wc b{font:700 28px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.wc b small{font:500 13px Barlow,sans-serif;color:var(--soft);margin-left:4px}
+.wc .st{grid-column:1/-1;font-weight:600;font-size:15px;line-height:1.2}
+.wc .st small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.wc .dt{font-size:12px;color:var(--soft);line-height:1.3}
+.wc .wx{grid-column:1/-1;font-size:13px;color:var(--soft)}
+.wc .bf{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;margin-right:6px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-top:10px}
+.tc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.tc .st{font-weight:600}
+.tc .lv{display:flex;align-items:baseline;gap:10px;margin:6px 0}
+.tc .lv b{font:700 30px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.tc .bar{position:relative;height:8px;border-radius:4px;background:light-dark(#dbe9e6,#143a3f);margin:8px 0 4px}
+.tc .bar i{position:absolute;top:-3px;width:3px;height:14px;background:var(--ink);border-radius:2px}
+.tc .bar u{position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--soft)}
+.tc .sc{display:flex;justify-content:space-between;font-size:11px;color:var(--soft)}
+.tc .nx{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-top:8px}
+.tc .nx span{white-space:nowrap}
+.tc .sg{font-size:13px;margin-top:6px}
+.nown{font-size:13px;color:var(--soft);margin-top:10px}
+</style>
+<section class="band now" id="nowsec" hidden>
+ <div class="wrap">
+  <div class="nowh"><h2>Right now</h2><span id="nowupd"></span></div>
+  <h3 style="font-size:20px;margin:0 0 8px">Wind at the airports, north to south</h3>
+  <div class="wgrid" id="wgrid"></div>
+  <h3 style="font-size:20px;margin:22px 0 0">Sea level at the tide gauges</h3>
+  <div class="tgrid" id="tgrid"></div>
+  <p class="nown" id="nown"></p>
+ </div>
+</section>
+
+<style>
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .figs div{background:var(--card);padding:20px}
 .figs b{display:block;font:700 clamp(30px,4vw,40px)/1 "Barlow Condensed",sans-serif;white-space:nowrap}
@@ -457,6 +497,24 @@ const pullIsl=()=>fetch('islands.json?t='+Date.now(),{cache:'no-store'}).then(r=
  drawIsl();
 }).catch(()=>{});
 pullIsl();setInterval(pullIsl,600000);
+const compass=d=>['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'][Math.round(((+d%360)+360)%360/22.5)%16];
+const band=k=>{const v=k*1.852;return v<20?['Light','#d5ebe8','#0d4248']:v<39?['Moderate','#cfe3e0','#0d4248']:v<62?['Strong','#fbe3b0','#6b4a00']:v<89?['Gale','#f6c2b7','#6b1d10']:['Storm','#e0412b','#fff'];};
+const drawObs=o=>{
+ const sec=document.getElementById('nowsec');
+ if(!o||!o.wind||!Array.isArray(o.wind.st)){sec.hidden=true;return;}
+ sec.hidden=false;
+ document.getElementById('nowupd').textContent='Readings checked '+String(o.updated||'');
+ document.getElementById('wgrid').innerHTML=o.wind.st.map(w=>{const k=Number(w.kt)||0,d=Number(w.dir),calm=!k||isNaN(d),b=band(k);
+  return `<div class="wc"><div class="st">${esc(w.n)}<small>${esc(w.a||'')} · ${esc(w.t||'')}</small></div><svg viewBox="-20 -20 40 40" aria-hidden="true"><circle r="18" fill="none" stroke="currentColor" stroke-opacity=".2"/>${calm?'':`<g transform="rotate(${d+180})"><path d="M0 -15 L6 4 L0 0 L-6 4Z" fill="currentColor"/></g>`}</svg><b>${Math.round(k*1.852)}<small>km/h</small></b><span class="dt">${calm?'Calm':`From ${compass(d)} · ${k} kt · ${Math.round(k*1.151)} mph`}</span><div class="wx"><span class="bf" style="background:${b[1]};color:${b[2]}">${b[0]}</span>${esc(w.wx||'')}</div></div>`;}).join('');
+ const tg=(o.tide&&Array.isArray(o.tide.g))?o.tide.g:[];
+ const pos=v=>Math.max(0,Math.min(100,(Number(v)+0.8)/1.6*100));
+ const f=v=>{const n=Number(v);return (n>0?'+':n<0?'−':'')+Math.abs(n).toFixed(2)+' m';};
+ document.getElementById('tgrid').innerHTML=tg.map(g=>{const df=Number(g.diff)||0;const sig=Math.abs(df)<0.1?['As predicted · no surge yet','var(--soft)']:df>0?[`${f(df)} above prediction · possible surge`,'var(--red)']:[`${f(df)} below prediction`,'var(--soft)'];
+  return `<div class="tc"><div class="st">${esc(g.n)} <span style="font-weight:400;color:var(--soft);font-size:13px">· ${esc(g.t||'')}</span></div><div class="lv"><b>${f(g.now)}</b><span style="font-size:13px;color:var(--soft)">vs mean sea level</span></div><div class="bar"><u></u><i style="left:calc(${pos(g.now)}% - 1px)"></i></div><div class="sc"><span>−0.8 m</span><span>0</span><span>+0.8 m</span></div><div class="nx"><span>High ${esc(g.hi)} · ${f(g.hv)}</span><span>Low ${esc(g.lo)} · ${f(g.lv)}</span></div><div class="sg" style="color:${sig[1]}">${esc(sig[0])}</div></div>`;}).join('');
+ document.getElementById('nown').textContent=String(o.note||'');
+};
+const pullObs=()=>fetch('obs.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(drawObs).catch(()=>{});
+pullObs();setInterval(pullObs,600000);
 const s=document.getElementById('map');
 const draw=()=>{
  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
