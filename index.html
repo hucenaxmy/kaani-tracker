@@ -447,6 +447,19 @@ a{color:inherit}
  </div>
 </footer>
 
+<style>
+.rfx{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;gap:10px;background:#111;color:#fff;border:2px solid #ff8a00;border-radius:999px;padding:6px 6px 6px 14px;box-shadow:0 6px 20px rgba(0,0,0,.35);max-width:calc(100vw - 32px)}
+.rfx span{font-size:12px;color:#cfcfcf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rfx button{display:inline-flex;align-items:center;gap:6px;font:800 14px Archivo,sans-serif;background:#ff8a00;color:#111;border:0;border-radius:999px;padding:9px 14px;cursor:pointer;white-space:nowrap}
+.rfx button:hover{background:#ffa133}
+.rfx button:disabled{opacity:.7;cursor:progress}
+.rfx button i{display:inline-block;font-style:normal;font-size:16px;line-height:1}
+.rfx button.spin i{animation:rsp .8s linear infinite}
+@keyframes rsp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.rfx button.spin i{animation:none}}
+body{padding-bottom:70px}
+</style>
+<div class="rfx" role="region" aria-label="Refresh data"><span id="rst" aria-live="polite"></span><button id="rbtn" type="button"><i aria-hidden="true">↻</i>Refresh</button></div>
 <script>
 {
 const atolls=[["Haa Alifu",6.95,73.0],["Haa Dhaalu",6.6,73.05],["Shaviyani",6.3,73.2],["Noonu",5.85,73.35],["Raa",5.55,72.95],["Lhaviyani",5.4,73.5],["Baa",5.1,73.05],["Kaafu",4.3,73.45],["Alifu",3.95,72.85],["Vaavu",3.45,73.55],["Faafu",3.2,72.95],["Meemu",2.95,73.5],["Dhaalu",2.8,72.95],["Thaa",2.35,73.1],["Laamu",1.9,73.45],["Gaafu Alifu",0.75,73.3],["Gaafu Dhaalu",0.4,73.15],["Fuvahmulah",-0.3,73.43],["Addu",-0.63,73.15]];
@@ -564,6 +577,12 @@ const pull=()=>fetch('track.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok
  setUpd();draw();
 }).catch(()=>{});
 pull();setInterval(pull,600000);
+const rbtn=document.getElementById('rbtn'),rst=document.getElementById('rst');
+const hm=()=>new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Indian/Maldives'}).format(new Date());
+const refreshAll=()=>{if(rbtn.disabled)return;rbtn.disabled=true;rbtn.classList.add('spin');rst.textContent='Checking for updates…';
+ Promise.allSettled([pull(),pullIsl(),pullObs()]).then(()=>{rbtn.disabled=false;rbtn.classList.remove('spin');rst.textContent='Checked '+hm()+' · data from '+UPDATED.replace(/^\d+ \w+ \d{4}, /,'');});};
+rbtn.addEventListener('click',refreshAll);
+rst.textContent='Checked '+hm()+' · auto-checks every 10 min';
 const sv=document.getElementById('sea');
 const drawSea=()=>{
  const W=sv.clientWidth,H=sv.clientHeight;if(!W||!H)return;
