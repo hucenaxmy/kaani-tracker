@@ -27,7 +27,7 @@
    "now": true
   },
   {
-   "la": 2.0,
+   "la": 2,
    "lo": 73.45,
    "t": "Fri am · over Laamu",
    "dx": 10,
@@ -35,13 +35,31 @@
    "fc": true
   },
   {
-   "la": 3.0,
+   "la": 3,
    "lo": 71.6,
    "t": "Sun · weakening",
    "dx": 4,
    "dy": -16,
    "a": "end",
    "fc": true
+  }
+ ],
+ "countdown": [
+  {
+   "at": "2026-12-11T00:00:00+05:00",
+   "l": "Worst winds and seas begin (MET)"
+  },
+  {
+   "at": "2026-12-11T05:00:00+05:00",
+   "l": "Centre starts crossing (IMD window opens)"
+  },
+  {
+   "at": "2026-12-11T12:00:00+05:00",
+   "l": "Crossing window closes (IMD)"
+  },
+  {
+   "at": "2026-12-11T18:00:00+05:00",
+   "l": "Worst conditions forecast to end (MET)"
   }
  ]
 }
