@@ -1,5 +1,5 @@
 {
- "updated": "10 Dec 2026, 21:15 MVT",
+ "updated": "10 Dec 2026, 22:40 MVT",
  "note": "Gusts and surges are the Maldives Meteorological Service's official forecast for each zone (Cyclone Kaani Bulletin No 2, 16:30 10 Dec), from midnight tonight. Rain totals (tonight and Friday daytime) and the five-day charts are weather-model forecasts for one island in each atoll, so treat them as a sign of flood risk rather than exact amounts.",
  "rows": [
   {
@@ -9,7 +9,7 @@
    "rain": "~6.9 in",
    "gust": "80 mph",
    "level": 1,
-   "report": "Under the Met Office red warning until 07:00 Friday: sustained 68–75 mph, gusts to 80 mph and storm surge, with landfall expected within hours close to Kadhdhoo. Kadhdhoo airport reported light rain and storm clouds overhead at 20:56. Residents are being moved into buildings judged safe on their own islands, and Isdhoo is rated at extreme flood risk.",
+   "report": "Under the Met Office red warning until 07:00 Friday: sustained 68–75 mph, gusts to 80 mph and storm surge, with the centre about 50 km away at 20:00 (JTWC) and crossing near Kadhdhoo expected overnight. Kadhdhoo airport reported 18-knot winds gusting 29 knots with storm clouds all around at 21:55. The government has declared a national disaster; Isdhoo's roads flooded in the afternoon rain and about 400 people have moved into the island school (local report, unconfirmed).",
    "days": [
     {
      "d": "Thu",
@@ -45,7 +45,7 @@
    "rain": "~9.5 in",
    "gust": "80 mph",
    "level": 1,
-   "report": "Under the Met Office red warning until 07:00 Friday, with IMD's track passing just north of Laamu around midnight to dawn. Residents are being moved into buildings judged safe on their own islands; Madifushi flooded after heavy rain this evening (local report, unconfirmed). Sea travel is halted until 5pm Friday.",
+   "report": "Under the Met Office red warning until 07:00 Friday, with IMD's track passing just north of Laamu from around midnight to dawn. About 80% of Thimarafushi's residents have moved into the school, and Madifushi flooded after heavy rain this evening (local reports, unconfirmed). Sea travel is halted until 5pm Friday.",
    "days": [
     {
      "d": "Thu",
@@ -81,7 +81,7 @@
    "rain": "~8.1 in",
    "gust": "80 mph",
    "level": 1,
-   "report": "Under the Met Office red warning until 07:00 Friday: gusts to 80 mph, very rough seas and storm surge. Muli had the country's highest 24-hour rainfall to 08:00 today, 94.8 mm (MET), and eastern-rim islands are rated at very high flood risk.",
+   "report": "Under the Met Office red warning until 07:00 Friday: gusts to 80 mph, very rough seas and storm surge. Muli had the country's highest 24-hour rainfall to 08:00 today, 94.8 mm (MET). Heavy rain has flooded Veyvah, where channels were dug to drain it and two shelters are ready (local report, unconfirmed).",
    "days": [
     {
      "d": "Thu",
@@ -153,7 +153,7 @@
    "rain": "~8.3 in",
    "gust": "45 mph",
    "level": 3,
-   "report": "Met Office forecast from midnight: 25–30 mph, gusts to 45 mph, surges of 7–9 ft; at 21:00 Velana airport reported 17-knot winds with light rain, and storm gusts to 74 km/h are possible. Shelters are open at Aminiyya School (Malé), Rehendhi and Salahuddin schools (Hulhumalé) and Muhiyyuddin School (Villimalé). All FSM fuel stations are closed until the weather improves (local report, unconfirmed).",
+   "report": "Met Office forecast from midnight: 25–30 mph, gusts to 45 mph, surges of 7–9 ft; at 21:51 Velana airport reported a thunderstorm with 20-knot winds gusting 30 knots, and the Hulhulé tide gauge was still at its normal level at 22:27. Large waves and surging water were seen on the Hulhumalé waterfront this evening, with MET expecting conditions to worsen overnight (local report, unconfirmed). Shelters are open at Aminiyya School (Malé), Rehendhi and Salahuddin schools (Hulhumalé) and Muhiyyuddin School (Villimalé).",
    "days": [
     {
      "d": "Thu",
