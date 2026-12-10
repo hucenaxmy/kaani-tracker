@@ -1,15 +1,15 @@
 {
- "updated": "10 Dec 2026, 17:50 MVT",
- "note": "Rain covers tonight and Friday daytime; gusts are the strongest in that window. Both are weather-model forecasts for one island in each atoll. Models smooth out the storm's core, so expect much stronger winds where it passes, and treat rain totals as a sign of flood risk rather than exact amounts.",
+ "updated": "10 Dec 2026, 18:05 MVT",
+ "note": "Gusts and surges are the Maldives Meteorological Service's official forecast for each zone (Cyclone Kaani Bulletin No 2, 16:30 10 Dec), from midnight tonight. Rain totals (tonight and Friday daytime) and the five-day charts are weather-model forecasts for one island in each atoll, so treat them as a sign of flood risk rather than exact amounts.",
  "rows": [
   {
    "atoll": "Laamu",
    "island": "Fonadhoo",
-   "now": "Heavy rain",
+   "now": "Evacuations",
    "rain": "~6.9 in",
-   "gust": "34 mph",
+   "gust": "80 mph",
    "level": 1,
-   "report": "Residents of exposed parts of Laamu are being moved to shelters, and soldiers and police have been sent to the atoll after a national disaster was declared this afternoon. The Met Office's 4:30pm alert put the storm about 290 km east-southeast of Kadhdhoo, still forecast to cross near Kadhdhoo on Friday morning to noon; Isdhoo is rated at extreme flood risk.",
+   "report": "Met Office high-risk zone: 55–70 mph from midnight, gusts to 80 mph, surges of 10–12 ft; IMD has the centre crossing just north of Kadhdhoo, Friday morning to noon. People in exposed areas are being moved to shelters and security forces deployed after a national disaster was declared this afternoon; Isdhoo is rated at extreme flood risk.",
    "days": [
     {
      "d": "Thu",
@@ -41,11 +41,11 @@
   {
    "atoll": "Thaa",
    "island": "Veymandoo",
-   "now": "Heavy rain",
+   "now": "Evacuations",
    "rain": "~9.5 in",
-   "gust": "28 mph",
+   "gust": "80 mph",
    "level": 1,
-   "report": "Residents are being moved to safe shelters and security forces have been deployed ahead of the crossing. All sea travel is halted from 5pm Thursday to 5pm Friday.",
+   "report": "Met Office high-risk zone: 55–70 mph from midnight, gusts to 80 mph, surges of 10–12 ft; the crossing is forecast between Thaa and Laamu, 05:00–12:00. Residents are being moved to shelters, and all sea travel is halted from 5pm Thursday to 5pm Friday.",
    "days": [
     {
      "d": "Thu",
@@ -77,11 +77,11 @@
   {
    "atoll": "Meemu",
    "island": "Muli",
-   "now": "Heavy rain",
+   "now": "Orange warning",
    "rain": "~8.1 in",
-   "gust": "29 mph",
+   "gust": "80 mph",
    "level": 1,
-   "report": "Muli flooded this morning after the heaviest rain of any island in the storm's path (local report, unconfirmed). The Met Office's orange alert covers Vaavu to Laamu until 11pm, and eastern-rim islands are rated at very high flood risk.",
+   "report": "Met Office high-risk zone: 55–70 mph from midnight, gusts to 80 mph, surges of 10–12 ft. Muli had the country's highest 24-hour rainfall to 08:00 today, 94.8 mm (MET), and flooded this morning; eastern-rim islands are rated at very high flood risk.",
    "days": [
     {
      "d": "Thu",
@@ -113,11 +113,11 @@
   {
    "atoll": "Vaavu",
    "island": "Felidhoo",
-   "now": "Heavy rain",
+   "now": "Orange warning",
    "rain": "~9.2 in",
-   "gust": "27 mph",
+   "gust": "65 mph",
    "level": 2,
-   "report": "Under the Met Office's orange alert (Vaavu to Laamu) until 11pm, with very heavy rain forecast tonight. Boats are barred from sailing until 5pm Friday.",
+   "report": "Met Office forecast from midnight: 40–55 mph, gusts to 65 mph, surges of 8–10 ft, under the orange warning until 23:00. Rakeedhoo had 48.3 mm of rain in the 24 hours to 08:00 (MET). Boats are barred from sailing until 5pm Friday.",
    "days": [
     {
      "d": "Thu",
@@ -149,11 +149,11 @@
   {
    "atoll": "Kaafu",
    "island": "Malé",
-   "now": "Heavy rain",
+   "now": "Shelters open",
    "rain": "~8.3 in",
-   "gust": "29 mph",
-   "level": 2,
-   "report": "Shelters are open at Aminiyya School (Malé), Rehendhi and Salahuddin schools (Hulhumalé) and Muhiyyuddin School (Villimalé). Seaplanes are grounded, Velana stays open for now, and Sinamalé Bridge will close if a red alert is issued.",
+   "gust": "45 mph",
+   "level": 3,
+   "report": "Met Office forecast from midnight: 25–30 mph, gusts to 45 mph, surges of 7–9 ft; seas rough at 5–7 ft, next high tide 02:15 (0.40 m). Shelters are open at Aminiyya School (Malé), Rehendhi and Salahuddin schools (Hulhumalé) and Muhiyyuddin School (Villimalé). Seaplanes are grounded; Velana stays open for now.",
    "days": [
     {
      "d": "Thu",
@@ -185,11 +185,11 @@
   {
    "atoll": "Gaafu Alifu",
    "island": "Villingili",
-   "now": "Rain",
+   "now": "Airports closed",
    "rain": "~0.5 in",
-   "gust": "26 mph",
-   "level": 3,
-   "report": "South of the main rain band, but gusty with rough seas. Southern airports are closed under a notice to airmen.",
+   "gust": "65 mph",
+   "level": 2,
+   "report": "Met Office forecast from midnight: 40–55 mph, gusts to 65 mph, surges of 8–10 ft, on the southern side of the track. Southern airports are closed under a notice to airmen.",
    "days": [
     {
      "d": "Thu",
