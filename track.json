@@ -1,10 +1,47 @@
 {
- "updated": "10 Dec 2026, 13:15 MVT",
- "fix": "IMD position 05:00 MVT 10 Dec",
+ "updated": "10 Dec 2026, 17:10 MVT",
+ "fix": "IMD/MMS position ~12:45 MVT 10 Dec",
  "track": [
-  {"la": 3.2, "lo": 79.6, "t": "8 Dec · named", "dx": 10, "dy": -10, "hideSmall": true},
-  {"la": 1.5, "lo": 76.5, "t": "Thu 5am · 450 km SE", "dx": 20, "dy": 28, "now": true},
-  {"la": 2.3, "lo": 73.4, "t": "Fri morning · crossing", "dx": 14, "dy": -6, "fc": true},
-  {"la": 3.0, "lo": 71.6, "t": "Sun · weakening", "dx": 4, "dy": -16, "a": "end", "fc": true}
+  {
+   "la": 3.2,
+   "lo": 79.6,
+   "t": "8 Dec · named",
+   "dx": 10,
+   "dy": -10,
+   "hideSmall": true
+  },
+  {
+   "la": 1.5,
+   "lo": 76.5,
+   "t": "Thu 5am · 450 km SE",
+   "dx": 12,
+   "dy": 4,
+   "hideSmall": true
+  },
+  {
+   "la": 1.7,
+   "lo": 75.5,
+   "t": "Thu 1pm · 220 km E",
+   "dx": -20,
+   "dy": 32,
+   "now": true
+  },
+  {
+   "la": 2.0,
+   "lo": 73.45,
+   "t": "Fri am · over Laamu",
+   "dx": 10,
+   "dy": -12,
+   "fc": true
+  },
+  {
+   "la": 3.0,
+   "lo": 71.6,
+   "t": "Sun · weakening",
+   "dx": 4,
+   "dy": -16,
+   "a": "end",
+   "fc": true
+  }
  ]
 }
