@@ -1,12 +1,12 @@
 {
- "updated": "10 Dec 2026, 19:30 MVT",
- "fix": "JTWC 17:00 MVT · IMD track 18:15 MVT",
+ "updated": "10 Dec 2026, 21:15 MVT",
+ "fix": "IMD 17:00 MVT · IMD track 20:15 MVT",
  "alert": {
-  "l": "orange",
-  "t": "Orange warning",
-  "a": "Whole country",
-  "m": "Cyclone winds 65–75 mph gusting 80 mph; torrential rain and flooding Vaavu to Laamu · Whole country",
-  "u": "Until 02:00 Fri"
+  "l": "red",
+  "t": "Red warning",
+  "a": "Meemu, Dhaalu, Thaa, Laamu",
+  "m": "Landfall within hours: winds 68–75 mph gusting 80, storm surge and flooding · Meemu, Dhaalu, Thaa, Laamu",
+  "u": "Until 07:00 Fri"
  },
  "track": [
   {
@@ -42,41 +42,41 @@
    "hideSmall": true
   },
   {
-   "la": 1.5,
-   "lo": 74.3,
-   "t": "Thu 5pm · 95 km SE",
+   "la": 1.7,
+   "lo": 74.5,
+   "t": "Thu 5pm · 110 km ESE",
    "dx": 10,
    "dy": 30,
    "now": true
   },
   {
-   "la": 1.7,
-   "lo": 74.1,
-   "t": "",
-   "dx": 4,
-   "dy": 20,
+   "la": 1.8,
+   "lo": 73.8,
+   "t": "Thu 11pm · off Laamu",
+   "dx": 8,
+   "dy": -14,
    "fc": true
   },
   {
    "la": 1.9,
-   "lo": 73.5,
-   "t": "Fri 5am · Kadhdhoo",
-   "dx": 10,
-   "dy": -12,
-   "fc": true
-  },
-  {
-   "la": 2.1,
-   "lo": 72.7,
+   "lo": 73,
    "t": "",
    "dx": 4,
    "dy": 20,
    "fc": true
   },
   {
-   "la": 2.4,
-   "lo": 71.1,
-   "t": "Fri night · weaker",
+   "la": 2.1,
+   "lo": 72.2,
+   "t": "",
+   "dx": 4,
+   "dy": 20,
+   "fc": true
+  },
+  {
+   "la": 2.2,
+   "lo": 71.5,
+   "t": "Fri 5pm · weaker",
    "dx": 4,
    "dy": -14,
    "a": "end",
@@ -90,16 +90,16 @@
    "l": "Worst winds begin, Meemu to Laamu (MET)"
   },
   {
-   "at": "2026-12-11T05:00:00+05:00",
-   "l": "Centre starts crossing, Thaa–Laamu (MET)"
+   "at": "2026-12-11T02:45:00+05:00",
+   "l": "Landfall due, Meemu to Laamu (MET)"
+  },
+  {
+   "at": "2026-12-11T07:00:00+05:00",
+   "l": "Red warning due to end (MET)"
   },
   {
    "at": "2026-12-11T12:00:00+05:00",
-   "l": "Crossing window closes (MET)"
-  },
-  {
-   "at": "2026-12-11T18:00:00+05:00",
-   "l": "Winds start to ease, Friday evening (IMD)"
+   "l": "Weakening to a cyclonic storm (IMD)"
   }
  ]
 }
