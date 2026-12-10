@@ -155,6 +155,58 @@ a{color:inherit}
 </section>
 
 <style>
+.seab{background:var(--sea);color:var(--seaink)}
+.seab .two{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(20px,4vw,40px);align-items:start}
+@media(max-width:860px){.seab .two{grid-template-columns:minmax(0,1fr)}}
+.seafig{position:relative;height:340px;border-radius:10px;background:#0a3338}
+.seafig svg{position:absolute;inset:0;width:100%;height:100%}
+.seab .cap{font-size:13px;color:#9fc0bc;margin:8px 0 0}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.sk div{border-top:2px solid #3c7a80;padding-top:10px}
+.sk b{display:block;font:700 34px/1 "Barlow Condensed",sans-serif;color:#fff;white-space:nowrap}
+.sk span{font-size:14px;color:#cfe3e0}
+.sst{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin:22px 0 6px}
+.sst div{padding:8px 6px;font-size:12px;line-height:1.3;border-radius:3px;color:#fff}
+.sst b{display:block;font-size:13px}
+.seab ul{margin:6px 0 0;padding-left:18px;font-size:15px;color:#cfe3e0}
+.seab li{margin-bottom:6px}
+.seab h3{font-size:22px;margin:24px 0 4px;color:#fff}
+@media(max-width:560px){.sst{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band seab">
+ <div class="wrap">
+  <h2>Sea levels and waves</h2>
+  <div class="two">
+   <div>
+    <div class="seafig" role="img" aria-label="Cross-section of a typical Maldivian island: ground about 1 to 1.5 metres above sea level, a spring high tide around half a metre, and a storm surge of 1.5 to 2.5 metres on top that would push the sea 2 to 3 metres up, above the island."><svg id="sea"></svg></div>
+    <p class="cap">Schematic of a typical island, not a measurement for any one place. Island height and tide level are typical values; the surge and wave figures are the official forecasts.</p>
+   </div>
+   <div>
+    <div class="sk">
+     <div><b>3.4–4.6 m</b><span>Waves (11–15 ft) during the worst of the storm, from midnight tonight to 6pm Friday · MET</span></div>
+     <div><b>1.5–2.5 m</b><span>Storm surge above the tide as the centre crosses · IMD</span></div>
+     <div><b>Spring tides</b><span>New moon on 9 Dec makes this week's high tides bigger than usual. A surge arriving near high tide is the most dangerous combination.</span></div>
+    </div>
+    <div class="sst" aria-label="Sea state by day">
+     <div style="background:#c2553f"><b>Thu night</b>Very high seas</div>
+     <div style="background:#e0412b"><b>Fri</b>Very high · peak waves</div>
+     <div style="background:#c2553f"><b>Fri night</b>Very high to midnight</div>
+     <div style="background:#b07a3a"><b>Sat</b>High, easing by evening</div>
+     <div style="background:#3c7a80"><b>Sun–Mon</b>Rough · no fishing till Mon 11pm</div>
+    </div>
+    <h3>Where the sea hits hardest</h3>
+    <ul>
+     <li>Eastern rims of the atolls from Kaafu down to Laamu, which face the storm first.</li>
+     <li>Islands along and just north of the track (Laamu, Thaa, Meemu, Dhaalu, Faafu, Vaavu). For a storm moving west in the northern hemisphere, the side north of the centre usually gets the strongest onshore winds and highest surge.</li>
+     <li>Western shores later on Friday, once the wind swings round behind the centre.</li>
+     <li>Harbours and jetties: the Met Office warns very high waves can damage them, and seas stay rough after the wind drops.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
 .tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
 .tl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:16px 0;border-top:1px solid var(--line)}
 .tl time{font:700 22px/1.1 "Barlow Condensed",sans-serif;white-space:nowrap}
@@ -384,6 +436,25 @@ const pull=()=>fetch('track.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok
  setUpd();draw();
 }).catch(()=>{});
 pull();setInterval(pull,600000);
+const sv=document.getElementById('sea');
+const drawSea=()=>{
+ const W=sv.clientWidth,H=sv.clientHeight;if(!W||!H)return;
+ const sm=W<480,top=22,bot=H-30,L=sm?36:46,R=W-10,Y=m=>bot-(m/3.6)*(bot-top),ix=L+(R-L)*(sm?0.5:0.56);
+ let g='<defs><pattern id="hz" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#ff6a50" stroke-opacity=".35" stroke-width="3"/></pattern></defs>';
+ [0,1,2,3].forEach(m=>{g+=`<line x1="${L}" x2="${R}" y1="${Y(m)}" y2="${Y(m)}" stroke="#fff" stroke-opacity=".08"/><text x="${L-6}" y="${Y(m)+4}" text-anchor="end" fill="#9fc0bc" font-size="11">${m} m</text>`;});
+ g+=`<rect x="${L}" y="${Y(.5)}" width="${ix-L}" height="${bot-Y(.5)}" fill="#1f8a8f" fill-opacity=".6"/>`;
+ g+=`<path d="M${ix-34} ${bot} L${ix} ${Y(1.25)} L${R} ${Y(1.25)} L${R} ${bot} Z" fill="#e3d3a8"/>`;
+ const hx=ix+(R-ix)*0.18,hw=Math.min(34,(R-ix)*0.2),hh=hw*0.7,gy=Y(1.25);
+ g+=`<rect x="${hx}" y="${gy-hh}" width="${hw}" height="${hh}" fill="#f4f1e8"/><path d="M${hx-4} ${gy-hh} L${hx+hw/2} ${gy-hh-hw*0.45} L${hx+hw+4} ${gy-hh}Z" fill="#c2553f"/><rect x="${hx+hw*1.6}" y="${gy-hh*0.9}" width="${hw*0.8}" height="${hh*0.9}" fill="#f4f1e8"/>`;
+ g+=`<rect x="${L}" y="${Y(3)}" width="${R-L}" height="${Y(2)-Y(3)}" fill="url(#hz)"/><rect x="${L}" y="${Y(3)}" width="${R-L}" height="${Y(2)-Y(3)}" fill="#ff6a50" fill-opacity=".14"/><line x1="${L}" x2="${R}" y1="${Y(3)}" y2="${Y(3)}" stroke="#ff6a50" stroke-dasharray="4 4"/><line x1="${L}" x2="${R}" y1="${Y(2)}" y2="${Y(2)}" stroke="#ff6a50" stroke-dasharray="4 4"/>`;
+ g+=`<text x="${L+8}" y="${Y(3)-8}" fill="#ffd9cf" font-size="12">${sm?'+ waves 3.4–4.6 m at sea':'+ waves of 3.4–4.6 m on the open sea, breaking on the reef'}</text>`;
+ g+=`<text x="${L+8}" y="${Y(3)+17}" fill="#fff" font-size="13" font-weight="600">${sm?'Surge on high tide: 2–3 m':'Storm surge on a spring high tide: about 2–3 m'}</text>`;
+ g+=`<text x="${L+8}" y="${Y(.5)-7}" fill="#cfe3e0" font-size="12">${sm?'High tide ≈ 0.5 m':'Spring high tide ≈ 0.5 m'}</text>`;
+ g+=`<text x="${R-8}" y="${gy+18}" text-anchor="end" fill="#5a4a24" font-size="12" font-weight="600">${sm?'Island ≈ 1–1.5 m':'Island ground ≈ 1–1.5 m'}</text>`;
+ g+=`<text x="${L+8}" y="${bot+18}" fill="#9fc0bc" font-size="11">Mean sea level = 0 m</text>`;
+ sv.innerHTML=g;
+};
+const rs=new ResizeObserver(drawSea);rs.observe(sv);
 }
 </script>
 </body>
