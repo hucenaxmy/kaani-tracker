@@ -1,6 +1,6 @@
 {
- "updated": "10 Dec 2026, 21:15 MVT",
- "fix": "IMD 17:00 MVT · IMD track 20:15 MVT",
+ "updated": "10 Dec 2026, 22:40 MVT",
+ "fix": "JTWC 20:00 MVT · IMD track 20:15 MVT",
  "alert": {
   "l": "red",
   "t": "Red warning",
@@ -44,8 +44,16 @@
   {
    "la": 1.7,
    "lo": 74.5,
-   "t": "Thu 5pm · 110 km ESE",
-   "dx": 10,
+   "t": "",
+   "dx": 8,
+   "dy": 18,
+   "hideSmall": true
+  },
+  {
+   "la": 1.6,
+   "lo": 73.9,
+   "t": "Thu 8pm · 50 km SE",
+   "dx": 36,
    "dy": 30,
    "now": true
   },
