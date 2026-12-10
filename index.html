@@ -119,6 +119,26 @@ a{color:inherit}
 </section>
 
 <style>
+.isl{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.isl th,.isl td{padding:12px 14px;text-align:left;border-top:1px solid var(--line);vertical-align:top}
+.isl th{font-size:13px;color:var(--soft);font-weight:600;border-top:0}
+.isl td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.isl td.r{color:var(--soft);font-size:14px;max-width:46ch}
+.isl .lv{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.isl small{display:block;color:var(--soft);font-size:13px;margin-left:18px}
+.lvkey{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--soft);margin:0 0 12px}
+@media(max-width:700px){.isl thead{display:none}.isl tr{display:grid;padding:10px 14px;border-top:1px solid var(--line)}.isl tr:first-child{border-top:0}.isl td{border:0;padding:3px 0;text-align:left!important;max-width:none}.isl td[data-l]::before{content:attr(data-l);display:inline-block;width:8.5em;color:var(--soft);font-weight:400;font-size:13px}}
+</style>
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>Island by island</h2>
+  <div class="lvkey"><span><i class="lv" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#e0412b;margin-right:6px"></i>In the crossing zone</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#f0997b;margin-right:6px"></i>Exposed</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#1f8a8f;margin-right:6px"></i>Edge of the storm</span></div>
+  <table class="isl"><thead><tr><th>Atoll · island</th><th>Now</th><th style="text-align:right">Rain, today + tonight</th><th style="text-align:right">Top forecast gust</th><th>Reports</th></tr></thead><tbody id="islrows"></tbody></table>
+  <p class="note" id="islnote"></p>
+ </div>
+</section>
+
+<style>
 .tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
 .tl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:16px 0;border-top:1px solid var(--line)}
 .tl time{font:700 22px/1.1 "Barlow Condensed",sans-serif;white-space:nowrap}
@@ -290,6 +310,26 @@ let track=[
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const setUpd=()=>{document.getElementById('mapupd').textContent='Map last updated '+UPDATED+' · '+FIX;};
 setUpd();
+let ISL={updated:"10 Dec 2026, 14:40 MVT",note:"Rain and gust figures are weather-model forecasts for one island in each atoll. Models smooth out the storm's core, so expect much stronger winds where it passes, and treat the rain totals as a sign of flood risk rather than exact amounts.",rows:[
+ {atoll:"Laamu",island:"Fonadhoo",now:"Heavy rain",rain:"~18 in",gust:"30 mph",level:1,report:"IMD expects the centre to cross Laamu, close to Kaddhoo, between Friday morning and noon (local report, unconfirmed). Told to finish preparations."},
+ {atoll:"Thaa",island:"Veymandoo",now:"Heavy rain",rain:"~12.7 in",gust:"25 mph",level:1,report:"Inside the forecast crossing band. Told to finish preparations."},
+ {atoll:"Meemu",island:"Muli",now:"Flooding reported",rain:"—",gust:"—",level:1,report:"94 mm of rain in 24 hours, the most of any island in the storm's path, with flooding across the island (local report, unconfirmed). Told to finish preparations."},
+ {atoll:"Vaavu",island:"Felidhoo",now:"Heavy rain",rain:"~7.6 in",gust:"27 mph",level:2,report:"Islands on the eastern rim from Kaafu down to Laamu face the storm first and take the worst of the wind and waves."},
+ {atoll:"Kaafu",island:"Malé",now:"Rain",rain:"~4.3 in",gust:"29 mph",level:2,report:"Sandbags going down at doorways; the city council has handled about 1,100 requests for them."},
+ {atoll:"Gaafu Alifu",island:"Villingili",now:"Light rain",rain:"~0.8 in",gust:"26 mph",level:3,report:"South of the main rain band, but gusty."}
+]};
+const LV={1:'#e0412b',2:'#f0997b',3:'#1f8a8f'};
+const drawIsl=()=>{
+ document.getElementById('islrows').innerHTML=ISL.rows.map(r=>`<tr><td><i class="lv" style="background:${LV[r.level]||'#9db5b3'}"></i><b>${esc(r.atoll)}</b><small>${esc(r.island)}</small></td><td data-l="Now">${esc(r.now)}</td><td class="n" data-l="Rain">${esc(r.rain)}</td><td class="n" data-l="Top gust">${esc(r.gust)}</td><td class="r">${esc(r.report)}</td></tr>`).join('');
+ document.getElementById('islnote').textContent=ISL.note+' Last updated '+ISL.updated+'.';
+};
+drawIsl();
+const pullIsl=()=>fetch('islands.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
+ if(!j||!Array.isArray(j.rows)||!j.rows.length)return;
+ ISL={updated:String(j.updated||ISL.updated),note:String(j.note||ISL.note),rows:j.rows.map(r=>({atoll:String(r.atoll||''),island:String(r.island||''),now:String(r.now||'—'),rain:String(r.rain||'—'),gust:String(r.gust||'—'),level:Number(r.level)||4,report:String(r.report||'')}))};
+ drawIsl();
+}).catch(()=>{});
+pullIsl();setInterval(pullIsl,600000);
 const s=document.getElementById('map');
 const draw=()=>{
  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
