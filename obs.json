@@ -1,0 +1,90 @@
+{
+ "updated": "10 Dec 2026, 18:05 MVT",
+ "wind": {
+  "st": [
+   {
+    "n": "Hanimaadhoo",
+    "a": "Haa Dhaalu",
+    "t": "17:00",
+    "dir": 30,
+    "kt": 7,
+    "wx": "Haze"
+   },
+   {
+    "n": "Dharavandhoo",
+    "a": "Baa",
+    "t": "17:00",
+    "dir": 40,
+    "kt": 7,
+    "wx": "Storm clouds nearby"
+   },
+   {
+    "n": "Velana · Malé",
+    "a": "Kaafu",
+    "t": "17:00",
+    "dir": 50,
+    "kt": 16,
+    "wx": "Light rain; storm gusts to 72 km/h possible"
+   },
+   {
+    "n": "Kadhdhoo",
+    "a": "Laamu",
+    "t": "17:14",
+    "dir": 280,
+    "kt": 9,
+    "wx": "Light rain, storm clouds all around"
+   },
+   {
+    "n": "Kaadedhdhoo",
+    "a": "Gaafu Dhaalu",
+    "t": "17:00",
+    "dir": 300,
+    "kt": 15,
+    "wx": "Light showers"
+   },
+   {
+    "n": "Gan",
+    "a": "Addu",
+    "t": "17:00",
+    "dir": 290,
+    "kt": 14,
+    "wx": "Cloudy; thunderstorms possible"
+   }
+  ]
+ },
+ "tide": {
+  "g": [
+   {
+    "n": "Hanimaadhoo",
+    "t": "17:47",
+    "now": -0.52,
+    "diff": -0.01,
+    "hi": "01:40",
+    "hv": 0.43,
+    "lo": "18:22",
+    "lv": -0.53
+   },
+   {
+    "n": "Malé · Hulhulé",
+    "t": "17:47",
+    "now": -0.45,
+    "diff": -0.06,
+    "hi": "02:15",
+    "hv": 0.4,
+    "lo": "19:22",
+    "lv": -0.49
+   },
+   {
+    "n": "Gan · Addu",
+    "t": "17:47",
+    "now": -0.23,
+    "diff": 0.04,
+    "hi": "02:52",
+    "hv": 0.45,
+    "lo": "20:15",
+    "lv": -0.55
+   }
+  ]
+ },
+ "note": "Wind: Maldives Meteorological Service airport weather reports (METAR), 10-minute average at the time shown (MVT). Tides: MET tide gauges, sea level in metres above mean sea level; \"vs prediction\" is the gap between the measured level and the normal tide, the first sign of a storm surge. High and low times are the next predicted tides. Readings are refreshed hourly."
+}
