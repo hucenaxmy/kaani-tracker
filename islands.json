@@ -1,15 +1,15 @@
 {
- "updated": "10 Dec 2026, 19:30 MVT",
+ "updated": "10 Dec 2026, 21:15 MVT",
  "note": "Gusts and surges are the Maldives Meteorological Service's official forecast for each zone (Cyclone Kaani Bulletin No 2, 16:30 10 Dec), from midnight tonight. Rain totals (tonight and Friday daytime) and the five-day charts are weather-model forecasts for one island in each atoll, so treat them as a sign of flood risk rather than exact amounts.",
  "rows": [
   {
    "atoll": "Laamu",
    "island": "Fonadhoo",
-   "now": "Evacuations",
+   "now": "Red warning",
    "rain": "~6.9 in",
    "gust": "80 mph",
    "level": 1,
-   "report": "Met Office high-risk zone: 55–70 mph from midnight, gusts to 80 mph, surges of 10–12 ft. At 18:58 Kadhdhoo airport reported heavy rain showers with visibility down to 1 km and storm clouds overhead; IMD (18:15) still has the centre crossing near Kadhdhoo around 05:00 Friday. People in exposed areas are being moved to shelters, and Isdhoo is rated at extreme flood risk.",
+   "report": "Under the Met Office red warning until 07:00 Friday: sustained 68–75 mph, gusts to 80 mph and storm surge, with landfall expected within hours close to Kadhdhoo. Kadhdhoo airport reported light rain and storm clouds overhead at 20:56. Residents are being moved into buildings judged safe on their own islands, and Isdhoo is rated at extreme flood risk.",
    "days": [
     {
      "d": "Thu",
@@ -41,11 +41,11 @@
   {
    "atoll": "Thaa",
    "island": "Veymandoo",
-   "now": "Evacuations",
+   "now": "Red warning",
    "rain": "~9.5 in",
    "gust": "80 mph",
    "level": 1,
-   "report": "Met Office high-risk zone: 55–70 mph from midnight, gusts to 80 mph, surges of 10–12 ft; the crossing is forecast between Thaa and Laamu, 05:00–12:00. Residents are being moved to shelters, and all sea travel is halted from 5pm Thursday to 5pm Friday.",
+   "report": "Under the Met Office red warning until 07:00 Friday, with IMD's track passing just north of Laamu around midnight to dawn. Residents are being moved into buildings judged safe on their own islands; Madifushi flooded after heavy rain this evening (local report, unconfirmed). Sea travel is halted until 5pm Friday.",
    "days": [
     {
      "d": "Thu",
@@ -77,11 +77,11 @@
   {
    "atoll": "Meemu",
    "island": "Muli",
-   "now": "Orange warning",
+   "now": "Red warning",
    "rain": "~8.1 in",
    "gust": "80 mph",
    "level": 1,
-   "report": "Met Office high-risk zone: 55–70 mph from midnight, gusts to 80 mph, surges of 10–12 ft. Muli had the country's highest 24-hour rainfall to 08:00 today, 94.8 mm (MET), and flooded this morning; eastern-rim islands are rated at very high flood risk.",
+   "report": "Under the Met Office red warning until 07:00 Friday: gusts to 80 mph, very rough seas and storm surge. Muli had the country's highest 24-hour rainfall to 08:00 today, 94.8 mm (MET), and eastern-rim islands are rated at very high flood risk.",
    "days": [
     {
      "d": "Thu",
@@ -117,7 +117,7 @@
    "rain": "~9.2 in",
    "gust": "65 mph",
    "level": 2,
-   "report": "Met Office forecast from midnight: 40–55 mph, gusts to 65 mph, surges of 8–10 ft, under the orange warning until 23:00. Rakeedhoo had 48.3 mm of rain in the 24 hours to 08:00 (MET). Boats are barred from sailing until 5pm Friday.",
+   "report": "Met Office forecast from midnight: 40–55 mph, gusts to 65 mph, surges of 8–10 ft; covered by the nationwide orange warning until 02:00. Rakeedhoo had 48.3 mm of rain in the 24 hours to 08:00 (MET). Boats are barred from sailing until 5pm Friday.",
    "days": [
     {
      "d": "Thu",
@@ -153,7 +153,7 @@
    "rain": "~8.3 in",
    "gust": "45 mph",
    "level": 3,
-   "report": "Met Office forecast from midnight: 25–30 mph, gusts to 45 mph, surges of 7–9 ft; Velana airport reports 14-knot winds with storm gusts to 74 km/h possible tonight. Shelters are open at Aminiyya School (Malé), Rehendhi and Salahuddin schools (Hulhumalé) and Muhiyyuddin School (Villimalé). Seaplanes are grounded; Velana stays open for now.",
+   "report": "Met Office forecast from midnight: 25–30 mph, gusts to 45 mph, surges of 7–9 ft; at 21:00 Velana airport reported 17-knot winds with light rain, and storm gusts to 74 km/h are possible. Shelters are open at Aminiyya School (Malé), Rehendhi and Salahuddin schools (Hulhumalé) and Muhiyyuddin School (Villimalé). All FSM fuel stations are closed until the weather improves (local report, unconfirmed).",
    "days": [
     {
      "d": "Thu",
