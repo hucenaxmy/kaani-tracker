@@ -4,20 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cyclone Kaani tracker</title>
-<meta name="claude:search" content="An information page about Severe Cyclonic Storm Kaani and its crossing of the Maldives in December 2026. It shows a schematic track map, the latest official alert figures, a timeline, a Malé rain and wind forecast, safety steps and emergency numbers. Styled like a marine weather bulletin with deep sea tones and a storm-red track.">
+<meta name="claude:search" content="An information page about Severe Cyclonic Storm Kaani and its crossing of the Maldives in December 2026. It shows a schematic track map, the latest official alert figures, a timeline, island forecasts, safety steps and emergency numbers. Styled like an emergency alert screen in black, white, warning red and alert orange, with a live countdown, live wind and tide readings and island-by-island conditions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=Archivo+Narrow:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calm, urgent public-safety bulletin
-   IDEA: a marine weather bulletin / storm-track chart pinned at a harbour office
-   PICTURE: schematic map of the atoll chain with Kaani's track crossing between Vaavu and Laamu
-   COLOUR and TYPE: deep sea teal ground, sea-foam paper, storm red track, alert yellow only for the alert; Barlow Condensed + Barlow
-   LAYOUT: full-bleed sea hero with status and map, figures strip, timeline, forecast rows, actions, contacts, sources */
-:root{color-scheme:light dark;--bg:light-dark(#eef5f3,#071c1f);--ink:light-dark(#0a2628,#e4efed);--soft:light-dark(#4a6466,#9db5b3);--sea:light-dark(#0d4248,#0a2e33);--seaink:#e8f4f2;--card:light-dark(#ffffff,#0e2a2e);--line:light-dark(#cfe0dc,#1f4247);--red:light-dark(#e0412b,#ff6a50);--yel:#ffd23f}
+/* VOICE: urgent, official emergency alert
+   IDEA: a civil-defence alert screen: warning banner, countdown, then the facts
+   PICTURE: black storm-track map of the atoll chain with Kaani's official IMD track
+   COLOUR and TYPE: black and white with warning red and alert orange; Archivo 800 + Archivo Narrow
+   LAYOUT: alert bar, black hero with countdown and map, what-to-do strip, live readings, official facts, islands, sea, timeline, help */
+:root{color-scheme:light dark;--bg:light-dark(#f2f1ee,#0b0b0b);--ink:light-dark(#111111,#f0f0f0);--soft:light-dark(#555555,#a3a3a3);--sea:#0d0d0d;--seaink:#ffffff;--card:light-dark(#ffffff,#181818);--line:light-dark(#d8d7d3,#2c2c2c);--red:light-dark(#d7261e,#ff4a3d);--yel:#ff8a00}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Narrow",Archivo,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h1,h2{font-family:Archivo,sans-serif;font-weight:800;letter-spacing:-.015em}
+h2::before{content:"";display:block;width:44px;height:6px;background:var(--red);margin-bottom:12px}
 h2{font-size:clamp(28px,4vw,38px);margin-bottom:18px}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
@@ -28,72 +30,105 @@ a{color:inherit}
 </style>
 </head>
 <body>
+<style>
+.abar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px max(5vw,16px);font-size:15px;font-weight:600;background:#ff8a00;color:#111;border-bottom:4px solid #111}
+.abar b{font:800 16px Archivo,sans-serif;background:#111;color:#ff8a00;padding:4px 10px;white-space:nowrap}
+.abar[data-l=red]{background:#d7261e;color:#fff}.abar[data-l=red] b{background:#fff;color:#d7261e}
+.abar[data-l=yellow]{background:#ffd23f}.abar[data-l=yellow] b{color:#ffd23f}
+.abar[data-l=white]{background:#eeeeec}.abar[data-l=white] b{color:#eeeeec}
+.abar .u{white-space:nowrap;font-weight:800}
+.abar a{margin-left:auto;white-space:nowrap}
+</style>
+<div class="abar" id="abar" data-l="orange" role="alert"><b id="abt">Orange warning</b><span id="abm">Torrential rain and thunderstorms, gusts of 50–60 mph, possible flooding · Vaavu to Laamu</span><span class="u" id="abu">Until 23:00 tonight</span><a href="https://v2.meteorology.gov.mv/alerts">Official MET alerts →</a></div>
 
 <style>
 .hero{background:var(--sea);color:var(--seaink)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:start}
+.chip[data-l=red]{background:#d7261e!important;color:#fff!important}.chip[data-l=red] i{background:#fff!important}.chip[data-l=yellow]{background:#ffd23f!important}
 .chip{display:inline-flex;gap:8px;align-items:center;background:var(--yel);color:#2a2100;font-weight:600;font-size:14px;padding:6px 12px;border-radius:4px}
 .chip i{width:8px;height:8px;border-radius:50%;background:#2a2100;animation:pulse 1.6s infinite}
 @keyframes pulse{50%{opacity:.25}}
-.hero h1{font-size:clamp(40px,6vw,64px);margin:16px 0 12px}
-.hero p{font-size:17px;max-width:46ch;margin:0 0 10px;color:#cfe3e0}
-.upd{font-size:13px;color:#9fc0bc}
-.map{min-height:420px;border-radius:10px;background:#0a3338}
-.cd{margin:18px 0 0;padding:14px 16px;border-radius:10px;background:#0a3338;border:1px solid #1f5a60;max-width:520px}
-.cdl{font-size:14px;color:#cfe3e0}
-.cdn{font:700 clamp(36px,5vw,50px)/1.05 "Barlow Condensed",sans-serif;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;margin:4px 0 2px}
-.cdn small{font-size:.48em;color:#9fc0bc;margin:0 10px 0 2px;font-weight:500}
-.cdm{list-style:none;margin:10px 0 0;padding:10px 0 0;border-top:1px solid #1f5a60;display:grid;gap:5px;font-size:14px;color:#cfe3e0}
+.hero h1{font-size:clamp(34px,4.6vw,52px);margin:14px 0 0}
+.hero p{font-size:17px;max-width:46ch;margin:0 0 10px;color:#d4d4d4}
+.upd,.hero p.upd{font-size:13px;color:#9a9a9a}
+.hero p.mu{margin:8px 0 0;text-align:right;max-width:none}
+.map{min-height:420px;border-radius:4px;background:#161616}
+.cd{margin:18px 0 18px;padding:14px 16px;border-radius:4px;background:#161616;border:2px solid #d7261e;max-width:520px}
+.cdl{font-size:14px;color:#d4d4d4}
+.cdn{font:700 clamp(36px,5vw,50px)/1.05 "Archivo Narrow","Arial Narrow",sans-serif;color:#ff4a3d;font-variant-numeric:tabular-nums;white-space:nowrap;margin:4px 0 2px}
+.cdn small{font-size:.48em;color:#9a9a9a;margin:0 10px 0 2px;font-weight:500}
+.cdm{list-style:none;margin:10px 0 0;padding:10px 0 0;border-top:1px solid #333333;display:grid;gap:5px;font-size:14px;color:#d4d4d4}
 .cdm li{display:flex;justify-content:space-between;gap:12px}
 .cdm li.done{opacity:.45}
 .cdm li.next{color:#fff;font-weight:600}
-.cdm time{white-space:nowrap;color:#ffd23f;font-variant-numeric:tabular-nums}
+.cdm time{white-space:nowrap;color:#ff8a00;font-variant-numeric:tabular-nums}
 .cdm li.done time{color:inherit}
-.cds{font-size:12px;color:#9fc0bc;margin-top:8px}
+.cds{font-size:12px;color:#9a9a9a;margin-top:8px}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.map{min-height:360px}}
 </style>
 <header class="band hero">
  <div class="wrap">
   <div>
-   <span class="chip"><i></i>Orange warning · Vaavu to Laamu</span>
+   <span class="chip" id="chip" data-l="orange"><i></i>Orange warning · Vaavu to Laamu</span>
    <h1>Cyclone Kaani is crossing the Maldives</h1>
-   <p>A severe cyclonic storm forecast to cross the Maldives between Thaa and Laamu atolls, just north of Kadhdhoo, between 05:00 and 12:00 on Friday 11 December, bringing about 18 hours of intense wind, rain and very high seas.</p>
-   <p class="upd">Updated 10 Dec 2026, 18:00 MVT from official bulletins: Maldives Meteorological Service (MET) Bulletin No 2, IMD National Bulletin No 23 from RSMC New Delhi (the WMO cyclone centre for this ocean) and US JTWC Warning 9. Conditions change fast — always check the official alerts linked below.</p>
    <div class="cd">
     <div class="cdl" id="cdl">Counting down to the storm</div>
     <div class="cdn" id="cdn" role="timer" aria-live="off">—</div>
     <ol class="cdm" id="cdm"></ol>
     <div class="cds" id="cds">Forecast times in Maldives time (MVT). The storm's timing can shift by several hours.</div>
    </div>
+   <p>A severe cyclonic storm forecast to cross the Maldives between Thaa and Laamu atolls, just north of Kadhdhoo, between 05:00 and 12:00 on Friday 11 December, bringing about 18 hours of intense wind, rain and very high seas.</p>
+   <p class="upd">Updated 10 Dec 2026, 18:00 MVT from official bulletins: Maldives Meteorological Service (MET) Bulletin No 2, IMD National Bulletin No 23 from RSMC New Delhi (the WMO cyclone centre for this ocean) and US JTWC Warning 9. Conditions change fast — always check the official alerts linked below.</p>
   </div>
+  <div>
   <div class="fig map" role="img" aria-label="Schematic map of the Maldives atoll chain with Cyclone Kaani's position at 05:00 on 10 December, about 450 km southeast of Malé at 1.5°N 76.5°E, and its forecast track crossing the central-southern atolls within the 1.5–3.0°N zone on Friday.">
-   <svg id="map"></svg>
+    <svg id="map"></svg>
+   </div>
+   <p class="upd mu" id="mapupd"></p>
   </div>
-  <p class="upd" id="mapupd" style="grid-column:1/-1;margin:0;text-align:right"></p>
  </div>
 </header>
 
 <style>
-.now{background:light-dark(#e2eeeb,#0a2427)}
+.qa{background:var(--card);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+.qa .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.qa .i{padding:16px;border-left:5px solid var(--red)}
+.qa b{display:block;font:800 18px/1.2 Archivo,sans-serif;margin-bottom:4px}
+.qa span{font-size:14px;color:var(--soft)}
+.qa .qn>span{display:grid;grid-template-columns:auto auto;gap:2px 14px;justify-content:start}
+.qa .qn>span>span{color:var(--ink);font:700 18px "Archivo Narrow","Arial Narrow",sans-serif;white-space:nowrap}
+.qa .qn em{font:500 13px Archivo,sans-serif;color:var(--soft);font-style:normal;margin-left:3px}
+</style>
+<section class="qa" aria-label="What to do now">
+ <div class="wrap">
+  <div class="i"><b>Stay off the sea</b><span>No boats, swimming or snorkelling until the Met Office lifts its warnings.</span></div>
+  <div class="i"><b>Go to a shelter if told</b><span>Follow your island council and the National Disaster Management Authority.</span></div>
+  <div class="i"><b>Get ready for flooding</b><span>Charge phones, keep water, a torch and medicines, and move valuables up high.</span></div>
+  <div class="i qn"><b>Emergency</b><span><span>119<em>Police</em></span><span>102<em>Ambulance</em></span><span>118<em>Fire</em></span><span>191<em>Coast Guard</em></span></span></div>
+ </div>
+</section>
+
+<style>
+.now{background:light-dark(#e9e8e4,#141414)}
 .nowh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;margin-bottom:14px}
 .nowh h2{margin:0}
 .nowh span{font-size:13px;color:var(--soft)}
 .wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
-.wc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center}
+.wc{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center}
 .wc svg{width:38px;height:38px;grid-row:span 2}
-.wc b{font:700 28px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
-.wc b small{font:500 13px Barlow,sans-serif;color:var(--soft);margin-left:4px}
+.wc b{font:700 28px/1 "Archivo Narrow","Arial Narrow",sans-serif;white-space:nowrap}
+.wc b small{font:500 13px Archivo,sans-serif;color:var(--soft);margin-left:4px}
 .wc .st{grid-column:1/-1;font-weight:600;font-size:15px;line-height:1.2}
 .wc .st small{display:block;font-weight:400;color:var(--soft);font-size:13px}
 .wc .dt{font-size:12px;color:var(--soft);line-height:1.3}
 .wc .wx{grid-column:1/-1;font-size:13px;color:var(--soft)}
 .wc .bf{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;margin-right:6px}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-top:10px}
-.tc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.tc{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px 14px}
 .tc .st{font-weight:600}
 .tc .lv{display:flex;align-items:baseline;gap:10px;margin:6px 0}
-.tc .lv b{font:700 30px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
-.tc .bar{position:relative;height:8px;border-radius:4px;background:light-dark(#dbe9e6,#143a3f);margin:8px 0 4px}
+.tc .lv b{font:700 30px/1 "Archivo Narrow","Arial Narrow",sans-serif;white-space:nowrap}
+.tc .bar{position:relative;height:8px;border-radius:4px;background:light-dark(#e3e2de,#262626);margin:8px 0 4px}
 .tc .bar i{position:absolute;top:-3px;width:3px;height:14px;background:var(--ink);border-radius:2px}
 .tc .bar u{position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--soft)}
 .tc .sc{display:flex;justify-content:space-between;font-size:11px;color:var(--soft)}
@@ -114,12 +149,12 @@ a{color:inherit}
 </section>
 
 <style>
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden}
 .figs div{background:var(--card);padding:20px}
-.figs b{display:block;font:700 clamp(30px,4vw,40px)/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.figs b{display:block;font:700 clamp(28px,3.4vw,38px)/1.05 "Archivo Narrow","Arial Narrow",sans-serif;overflow-wrap:anywhere;margin-bottom:6px}
 .figs span{font-size:14px;color:var(--soft)}
 .figs .r b{color:var(--red)}
-.cmp{width:100%;min-width:640px;border-collapse:collapse;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cmp{width:100%;min-width:640px;border-collapse:collapse;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden}
 .cmp th,.cmp td{padding:10px 12px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
 .cmp thead th{border-top:0;font-size:14px}
 .cmp th small{display:block;font-weight:400;color:var(--soft);font-size:12px}
@@ -156,19 +191,19 @@ a{color:inherit}
 
 <style>
 .wind{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-.wind div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;border-top:4px solid var(--red)}
-.wind div.lo{border-top-color:#1f8a8f}
+.wind div{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px 20px;border-top:4px solid var(--red)}
+.wind div.lo{border-top-color:#2a6fb0}
 .wind time{font-weight:600;font-size:15px}
-.wind b{display:block;font:700 30px/1.1 "Barlow Condensed",sans-serif;margin:6px 0 2px;white-space:nowrap}
+.wind b{display:block;font:700 30px/1.1 "Archivo Narrow","Arial Narrow",sans-serif;margin:6px 0 2px;white-space:nowrap}
 .wind span{font-size:14px;color:var(--soft)}
 .tiers{display:grid;gap:10px;margin-top:8px}
 .tier{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;align-items:center;padding:12px 16px;border-radius:8px;background:var(--card);border:1px solid var(--line)}
-.tier strong{font:700 20px/1.1 "Barlow Condensed",sans-serif}
-.tier strong small{display:block;font:500 13px/1.3 Barlow,sans-serif;color:var(--soft);margin-top:4px}
+.tier strong{font:700 20px/1.1 "Archivo Narrow","Arial Narrow",sans-serif}
+.tier strong small{display:block;font:500 13px/1.3 Archivo,sans-serif;color:var(--soft);margin-top:4px}
 .tier .p{display:flex;flex-wrap:wrap;gap:8px}
 .tier .p span{padding:4px 10px;border-radius:999px;font-size:14px;font-weight:500;white-space:nowrap}
 .t1 .p span{background:var(--red);color:#fff}.t2 .p span{background:light-dark(#f6c2b7,#6b2a20);color:light-dark(#6b1d10,#ffd9cf)}
-.t3 .p span{background:light-dark(#d5ebe8,#1b474c);color:light-dark(#0d4248,#cfe3e0)}.t4 .p span{background:light-dark(#e6eeec,#14353a);color:var(--soft)}
+.t3 .p span{background:light-dark(#e6e6e3,#2a2a2a);color:light-dark(#222222,#d4d4d4)}.t4 .p span{background:light-dark(#eeeeec,#202020);color:var(--soft)}
 @media(max-width:600px){.tier{grid-template-columns:minmax(0,1fr);gap:6px}}
 </style>
 <section class="band" style="padding-top:0">
@@ -193,7 +228,7 @@ a{color:inherit}
 </section>
 
 <style>
-.isl{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.isl{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden}
 .isl th,.isl td{padding:12px 14px;text-align:left;border-top:1px solid var(--line);vertical-align:top}
 .isl th{font-size:13px;color:var(--soft);font-weight:600;border-top:0}
 .isl td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
@@ -201,13 +236,13 @@ a{color:inherit}
 .isl .lv{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
 .isl small{display:block;color:var(--soft);font-size:13px;margin-left:18px}
 .fc5{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:12px}
-.fc5 .c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
-.fc5 h4{margin:0 0 10px;font:700 19px/1.1 "Barlow Condensed",sans-serif;display:flex;align-items:baseline;gap:8px}
-.fc5 h4 span{font:400 13px Barlow,sans-serif;color:var(--soft)}
+.fc5 .c{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px 16px}
+.fc5 h4{margin:0 0 10px;font:700 19px/1.1 "Archivo Narrow","Arial Narrow",sans-serif;display:flex;align-items:baseline;gap:8px}
+.fc5 h4 span{font:400 13px Archivo,sans-serif;color:var(--soft)}
 .fc5 .lv{display:inline-block;width:10px;height:10px;border-radius:50%;align-self:center}
 .fc5 .bars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:end;height:112px;border-bottom:1px solid var(--line)}
 .fc5 .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
-.fc5 .bars i{display:block;background:#1f8a8f;border-radius:3px 3px 0 0}
+.fc5 .bars i{display:block;background:#2a6fb0;border-radius:3px 3px 0 0}
 .fc5 .bars b{font-size:12px;font-weight:600;margin-bottom:3px;font-variant-numeric:tabular-nums}
 .fc5 .lab{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center;font-size:12px;color:var(--soft);margin-top:6px;font-variant-numeric:tabular-nums}
 .fc5 .lab.g{color:var(--red);font-weight:600;margin-top:2px}
@@ -217,7 +252,7 @@ a{color:inherit}
 <section class="band" style="padding-top:0">
  <div class="wrap">
   <h2>Island by island</h2>
-  <div class="lvkey"><span><i class="lv" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#e0412b;margin-right:6px"></i>In the crossing zone</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#f0997b;margin-right:6px"></i>Exposed</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#1f8a8f;margin-right:6px"></i>Edge of the storm</span></div>
+  <div class="lvkey"><span><i class="lv" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#d7261e;margin-right:6px"></i>In the crossing zone</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#f0997b;margin-right:6px"></i>Exposed</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#2a6fb0;margin-right:6px"></i>Edge of the storm</span></div>
   <table class="isl"><thead><tr><th>Atoll · island</th><th>Now</th><th style="text-align:right">Rain, today + tonight</th><th style="text-align:right">Top forecast gust</th><th>Reports</th></tr></thead><tbody id="islrows"></tbody></table>
   <p class="note" id="islnote"></p>
   <div id="isl5w" hidden>
@@ -232,17 +267,17 @@ a{color:inherit}
 .seab{background:var(--sea);color:var(--seaink)}
 .seab .two{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(20px,4vw,40px);align-items:start}
 @media(max-width:860px){.seab .two{grid-template-columns:minmax(0,1fr)}}
-.seafig{position:relative;height:340px;border-radius:10px;background:#0a3338}
+.seafig{position:relative;height:340px;border-radius:4px;background:#161616}
 .seafig svg{position:absolute;inset:0;width:100%;height:100%}
-.seab .cap{font-size:13px;color:#9fc0bc;margin:8px 0 0}
+.seab .cap{font-size:13px;color:#9a9a9a;margin:8px 0 0}
 .sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
-.sk div{border-top:2px solid #3c7a80;padding-top:10px}
-.sk b{display:block;font:700 34px/1 "Barlow Condensed",sans-serif;color:#fff;white-space:nowrap}
-.sk span{font-size:14px;color:#cfe3e0}
+.sk div{border-top:2px solid #444444;padding-top:10px}
+.sk b{display:block;font:700 34px/1 "Archivo Narrow","Arial Narrow",sans-serif;color:#fff;white-space:nowrap}
+.sk span{font-size:14px;color:#d4d4d4}
 .sst{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin:22px 0 6px}
 .sst div{padding:8px 6px;font-size:12px;line-height:1.3;border-radius:3px;color:#fff}
 .sst b{display:block;font-size:13px}
-.seab ul{margin:6px 0 0;padding-left:18px;font-size:15px;color:#cfe3e0}
+.seab ul{margin:6px 0 0;padding-left:18px;font-size:15px;color:#d4d4d4}
 .seab li{margin-bottom:6px}
 .seab h3{font-size:22px;margin:24px 0 4px;color:#fff}
 @media(max-width:560px){.sst{grid-template-columns:minmax(0,1fr)}}
@@ -264,10 +299,10 @@ a{color:inherit}
     </div>
     <div class="sst" aria-label="Sea state by day">
      <div style="background:#c2553f"><b>Thu night</b>Very high seas</div>
-     <div style="background:#e0412b"><b>Fri</b>Very high · peak waves</div>
+     <div style="background:#d7261e"><b>Fri</b>Very high · peak waves</div>
      <div style="background:#c2553f"><b>Fri night</b>Very high to midnight</div>
      <div style="background:#b07a3a"><b>Sat</b>High, easing by evening</div>
-     <div style="background:#3c7a80"><b>Sun–Mon</b>Very rough to rough · no fishing till 14 Dec</div>
+     <div style="background:#444444"><b>Sun–Mon</b>Very rough to rough · no fishing till 14 Dec</div>
     </div>
     <h3>Where the sea hits hardest</h3>
     <ul>
@@ -284,8 +319,8 @@ a{color:inherit}
 <style>
 .tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
 .tl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:16px 0;border-top:1px solid var(--line)}
-.tl time{font:700 22px/1.1 "Barlow Condensed",sans-serif;white-space:nowrap}
-.tl small{display:block;font:500 13px Barlow,sans-serif;color:var(--soft)}
+.tl time{font:700 22px/1.1 "Archivo Narrow","Arial Narrow",sans-serif;white-space:nowrap}
+.tl small{display:block;font:500 13px Archivo,sans-serif;color:var(--soft)}
 .tl li.now time{color:var(--red)}
 .tl li.now{border-top:3px solid var(--red)}
 .tl p{margin:0;max-width:70ch}
@@ -307,34 +342,15 @@ a{color:inherit}
 </section>
 
 <style>
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
-@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
-.rows{display:grid;gap:10px}
-.row{display:grid;grid-template-columns:72px minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:15px}
-.row .bar{height:22px;background:light-dark(#dbe9e6,#143a3f);border-radius:3px;overflow:hidden}
-.row .bar i{display:block;height:100%;border-radius:0 3px 3px 0}
-.row .v{text-align:right;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 .note{font-size:13px;color:var(--soft);margin-top:12px}
-.forecast{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
-.forecast h3{font-size:24px;margin-bottom:14px}
 </style>
-<section class="band" style="background:light-dark(#e2eeeb,#0a2427)">
- <div class="wrap">
-  <h2>What Malé can expect</h2>
-  <div class="two">
-   <div class="forecast"><h3>Rain, day and night (inches)</h3><div class="rows" id="rain"></div></div>
-   <div class="forecast"><h3>Strongest gust in the city (mph)</h3><div class="rows" id="gust"></div></div>
-  </div>
-  <p class="note">Point forecast for Malé from a weather model, fetched 10 Dec. Malé sits north of the forecast crossing, so the strongest winds near the storm's centre (gusts to 71 mph) may hit Vaavu, Meemu, Thaa and Laamu harder than these city figures suggest. MMS says the central region is likely to be worst hit, but the whole country will feel it.</p>
- </div>
-</section>
 
 <style>
 .meas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 40px;list-style:none;margin:0;padding:0}
 .meas li{padding:14px 0;border-top:1px solid var(--line)}
 .meas b{display:block;font-weight:600}
 .meas span{font-size:15px;color:var(--soft)}
-.lk{margin-top:28px;padding:18px 20px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.lk{margin-top:28px;padding:18px 20px;border-radius:4px;background:var(--card);border:1px solid var(--line)}
 .lk h3{font-size:22px;margin-bottom:6px}.lk p{margin:0;font-size:15px;color:var(--soft)}
 </style>
 <section class="band" style="padding-top:0">
@@ -356,7 +372,7 @@ a{color:inherit}
 
 <style>
 .acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;list-style:none;margin:0;padding:0}
-.acts li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.acts li{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px 20px}
 .acts h3{font-size:22px;margin-bottom:6px}
 .acts p{margin:0;font-size:15px;color:var(--soft)}
 </style>
@@ -377,12 +393,12 @@ a{color:inherit}
 <style>
 .sos{background:var(--sea);color:var(--seaink)}
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-bottom:28px}
-.nums div{border-top:2px solid #3c7a80;padding-top:10px}
-.nums b{display:block;font:700 44px/1 "Barlow Condensed",sans-serif;color:#fff}
-.nums span{font-size:14px;color:#bcd6d2}
+.nums div{border-top:2px solid #444444;padding-top:10px}
+.nums b{display:block;font:700 44px/1 "Archivo Narrow","Arial Narrow",sans-serif;color:#fff}
+.nums span{font-size:14px;color:#cfcfcf}
 .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 24px;font-size:15px}
 .links a{color:#fff;text-underline-offset:3px}
-.links small{display:block;color:#9fc0bc}
+.links small{display:block;color:#9a9a9a}
 .sos h3{font-size:24px;margin:8px 0 12px}
 </style>
 <section class="band sos">
@@ -433,12 +449,6 @@ a{color:inherit}
 
 <script>
 {
-const rain=[["Thu 10",2.48,1.80],["Fri 11",1.14,0.87],["Sat 12",0.83,0.52],["Sun 13",0.16,0.22],["Mon 14",0.02,0.01],["Tue 15",0.02,0]];
-const gust=[["Thu 10",29],["Fri 11",27],["Sat 12",23],["Sun 13",19],["Mon 14",18],["Tue 15",19]];
-const rmax=4.5,gmax=35;
-document.getElementById('rain').innerHTML=rain.map(([d,a,b])=>{const t=a+b;return `<div class="row"><span>${d}</span><div class="bar" style="display:flex"><i style="width:${a/rmax*100}%;background:#1f8a8f;border-radius:0"></i><i style="width:${b/rmax*100}%;background:#0d4f58"></i></div><span class="v">${t.toFixed(2)}</span></div>`}).join('')+`<p class="note" style="margin:6px 0 0"><span style="display:inline-block;width:10px;height:10px;background:#1f8a8f;border-radius:2px"></span> Day &nbsp; <span style="display:inline-block;width:10px;height:10px;background:#0d4f58;border-radius:2px"></span> Night</p>`;
-document.getElementById('gust').innerHTML=gust.map(([d,g])=>`<div class="row"><span>${d}</span><div class="bar"><i style="width:${g/gmax*100}%;background:var(--red);opacity:${0.45+g/gmax*0.55}"></i></div><span class="v">${g} mph</span></div>`).join('');
-
 const atolls=[["Haa Alifu",6.95,73.0],["Haa Dhaalu",6.6,73.05],["Shaviyani",6.3,73.2],["Noonu",5.85,73.35],["Raa",5.55,72.95],["Lhaviyani",5.4,73.5],["Baa",5.1,73.05],["Kaafu",4.3,73.45],["Alifu",3.95,72.85],["Vaavu",3.45,73.55],["Faafu",3.2,72.95],["Meemu",2.95,73.5],["Dhaalu",2.8,72.95],["Thaa",2.35,73.1],["Laamu",1.9,73.45],["Gaafu Alifu",0.75,73.3],["Gaafu Dhaalu",0.4,73.15],["Fuvahmulah",-0.3,73.43],["Addu",-0.63,73.15]];
 const labelled=new Set(["Haa Alifu","Raa","Baa","Kaafu","Vaavu","Meemu","Thaa","Laamu","Gaafu Alifu","Addu"]);
 // Fallback data; track.json beside this page overrides it and is re-read every 10 minutes
@@ -453,6 +463,9 @@ let track=[
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const setUpd=()=>{document.getElementById('mapupd').textContent='Map last updated '+UPDATED+' · '+FIX;};
 setUpd();
+let ALERT={l:"orange",t:"Orange warning",a:"Vaavu to Laamu",m:"Torrential rain and thunderstorms, gusts of 50–60 mph, possible flooding · Vaavu to Laamu",u:"Until 23:00 tonight"};
+const drawAlert=()=>{const lv=['red','orange','yellow','white'].includes(ALERT.l)?ALERT.l:'orange';const b=document.getElementById('abar');b.dataset.l=lv;document.getElementById('abt').textContent=ALERT.t;document.getElementById('abm').textContent=ALERT.m;document.getElementById('abu').textContent=ALERT.u;const c=document.getElementById('chip');c.dataset.l=lv;c.lastChild.textContent=ALERT.t+(ALERT.a?' · '+ALERT.a:'');};
+drawAlert();
 let CD=[
  {at:"2026-12-11T00:00:00+05:00",l:"Worst winds and seas begin (MET)"},
  {at:"2026-12-11T05:00:00+05:00",l:"Centre starts crossing (IMD window opens)"},
@@ -481,14 +494,14 @@ let ISL={updated:"10 Dec 2026, 14:40 MVT",note:"Rain and gust figures are weathe
  {atoll:"Kaafu",island:"Malé",now:"Rain",rain:"~4.3 in",gust:"29 mph",level:2,report:"Sandbags going down at doorways; the city council has handled about 1,100 requests for them."},
  {atoll:"Gaafu Alifu",island:"Villingili",now:"Light rain",rain:"~0.8 in",gust:"26 mph",level:3,report:"South of the main rain band, but gusty."}
 ]};
-const LV={1:'#e0412b',2:'#f0997b',3:'#1f8a8f'};
+const LV={1:'#d7261e',2:'#f0997b',3:'#2a6fb0'};
 const drawIsl=()=>{
- document.getElementById('islrows').innerHTML=ISL.rows.map(r=>`<tr><td><i class="lv" style="background:${LV[r.level]||'#9db5b3'}"></i><b>${esc(r.atoll)}</b><small>${esc(r.island)}</small></td><td data-l="Now">${esc(r.now)}</td><td class="n" data-l="Rain">${esc(r.rain)}</td><td class="n" data-l="Top gust">${esc(r.gust)}</td><td class="r">${esc(r.report)}</td></tr>`).join('');
+ document.getElementById('islrows').innerHTML=ISL.rows.map(r=>`<tr><td><i class="lv" style="background:${LV[r.level]||'#9a9a9a'}"></i><b>${esc(r.atoll)}</b><small>${esc(r.island)}</small></td><td data-l="Now">${esc(r.now)}</td><td class="n" data-l="Rain">${esc(r.rain)}</td><td class="n" data-l="Top gust">${esc(r.gust)}</td><td class="r">${esc(r.report)}</td></tr>`).join('');
  document.getElementById('islnote').textContent=ISL.note+' Last updated '+ISL.updated+'.';
  const all=ISL.rows.filter(r=>Array.isArray(r.days)&&r.days.length);
  document.getElementById('isl5w').hidden=!all.length;
  const mx=Math.max(1,...all.flatMap(r=>r.days.map(d=>+d.rain||0)));
- document.getElementById('isl5').innerHTML=all.map(r=>`<div class="c"><h4><i class="lv" style="background:${LV[r.level]||'#9db5b3'}"></i>${esc(r.atoll)}<span>${esc(r.island)}</span></h4><div class="bars">${r.days.map(d=>{const v=+d.rain||0;return `<div><b>${v.toFixed(1)}</b><i style="height:${Math.max(2,Math.round(v/mx*84))}px"></i></div>`}).join('')}</div><div class="lab">${r.days.map(d=>`<span>${esc(d.d)}</span>`).join('')}</div><div class="lab g">${r.days.map(d=>`<span>${esc(d.gust)}</span>`).join('')}</div></div>`).join('');
+ document.getElementById('isl5').innerHTML=all.map(r=>`<div class="c"><h4><i class="lv" style="background:${LV[r.level]||'#9a9a9a'}"></i>${esc(r.atoll)}<span>${esc(r.island)}</span></h4><div class="bars">${r.days.map(d=>{const v=+d.rain||0;return `<div><b>${v.toFixed(1)}</b><i style="height:${Math.max(2,Math.round(v/mx*84))}px"></i></div>`}).join('')}</div><div class="lab">${r.days.map(d=>`<span>${esc(d.d)}</span>`).join('')}</div><div class="lab g">${r.days.map(d=>`<span>${esc(d.gust)}</span>`).join('')}</div></div>`).join('');
 };
 drawIsl();
 const pullIsl=()=>fetch('islands.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
@@ -498,7 +511,7 @@ const pullIsl=()=>fetch('islands.json?t='+Date.now(),{cache:'no-store'}).then(r=
 }).catch(()=>{});
 pullIsl();setInterval(pullIsl,600000);
 const compass=d=>['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'][Math.round(((+d%360)+360)%360/22.5)%16];
-const band=k=>{const v=k*1.852;return v<20?['Light','#d5ebe8','#0d4248']:v<39?['Moderate','#cfe3e0','#0d4248']:v<62?['Strong','#fbe3b0','#6b4a00']:v<89?['Gale','#f6c2b7','#6b1d10']:['Storm','#e0412b','#fff'];};
+const band=k=>{const v=k*1.852;return v<20?['Light','#e6e6e3','#222222']:v<39?['Moderate','#d4d4d4','#222222']:v<62?['Strong','#fbe3b0','#6b4a00']:v<89?['Gale','#f6c2b7','#6b1d10']:['Storm','#d7261e','#fff'];};
 const drawObs=o=>{
  const sec=document.getElementById('nowsec');
  if(!o||!o.wind||!Array.isArray(o.wind.st)){sec.hidden=true;return;}
@@ -524,11 +537,11 @@ const draw=()=>{
  const X=l=>ox+(l-lon0)*sc,Y=l=>oy+(lat1-l)*sc;
  let g='<defs><radialGradient id="eye"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".25" stop-color="#ff6a50" stop-opacity=".7"/><stop offset="1" stop-color="#ff6a50" stop-opacity="0"/></radialGradient><marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff6a50"/></marker></defs>';
  for(let la=0;la<=7;la+=1)g+=`<line x1="0" x2="${W}" y1="${Y(la)}" y2="${Y(la)}" stroke="#ffffff" stroke-opacity=".06"/>`;
- g+=`<line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="#ffffff" stroke-opacity=".18" stroke-dasharray="4 6"/><text x="8" y="${Y(0)-6}" fill="#9fc0bc" font-size="12">Equator</text>`;
+ g+=`<line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="#ffffff" stroke-opacity=".18" stroke-dasharray="4 6"/><text x="8" y="${Y(0)-6}" fill="#9a9a9a" font-size="12">Equator</text>`;
  g+=`<rect x="0" y="${Y(3.0)}" width="${W}" height="${Y(1.5)-Y(3.0)}" fill="#ff6a50" fill-opacity=".12"/><line x1="0" x2="${W}" y1="${Y(3.0)}" y2="${Y(3.0)}" stroke="#ff6a50" stroke-opacity=".45" stroke-dasharray="3 5"/><line x1="0" x2="${W}" y1="${Y(1.5)}" y2="${Y(1.5)}" stroke="#ff6a50" stroke-opacity=".45" stroke-dasharray="3 5"/><text x="8" y="${Y(1.5)+16}" fill="#ffd9cf" font-size="11">Forecast crossing zone 1.5–3.0°N</text>`;
  const r=Math.max(4,sc*0.16);
- atolls.forEach(([n,la,lo])=>{g+=`<ellipse cx="${X(lo)}" cy="${Y(la)}" rx="${r*0.8}" ry="${r}" fill="none" stroke="#7fd6cf" stroke-width="2"/><ellipse cx="${X(lo)}" cy="${Y(la)}" rx="${r*0.8}" ry="${r}" fill="#7fd6cf" fill-opacity=".18"/>`;
-  if(labelled.has(n)&&!(small&&["Raa","Thaa","Gaafu Alifu"].includes(n)))g+=`<text x="${X(lo)-r-6}" y="${Y(la)+4}" text-anchor="end" fill="#cfe3e0" font-size="12">${n}</text>`;});
+ atolls.forEach(([n,la,lo])=>{g+=`<ellipse cx="${X(lo)}" cy="${Y(la)}" rx="${r*0.8}" ry="${r}" fill="none" stroke="#e6e6e6" stroke-width="2"/><ellipse cx="${X(lo)}" cy="${Y(la)}" rx="${r*0.8}" ry="${r}" fill="#e6e6e6" fill-opacity=".18"/>`;
+  if(labelled.has(n)&&!(small&&["Raa","Thaa","Gaafu Alifu"].includes(n)))g+=`<text x="${X(lo)-r-6}" y="${Y(la)+4}" text-anchor="end" fill="#d4d4d4" font-size="12">${n}</text>`;});
  g+=`<circle cx="${X(73.51)}" cy="${Y(4.18)}" r="5" fill="#fff"/><text x="${X(73.51)+10}" y="${Y(4.18)+4}" fill="#fff" font-size="13" font-weight="600">Malé</text>`;
  const pts=track.filter(p=>p.lo<=lon1-0.3);
  const ni=Math.max(0,pts.findIndex(p=>p.now));
@@ -536,7 +549,7 @@ const draw=()=>{
  g+=`<path d="${seg(pts.slice(0,ni+1))}" fill="none" stroke="#ff6a50" stroke-width="3" stroke-linecap="round"/><path d="${seg(pts.slice(ni))}" fill="none" stroke="#ff6a50" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" marker-end="url(#ar)"/>`;
  const now=track.find(p=>p.now)||track[0];g+=`<circle cx="${X(now.lo)}" cy="${Y(now.la)}" r="${sc*0.75}" fill="url(#eye)"/><g transform="translate(${X(now.lo)} ${Y(now.la)})"><path d="M0-14a14 14 0 0 1 12 7l-5 3a8 8 0 0 0-7-4zM0 14a14 14 0 0 1-12-7l5-3a8 8 0 0 0 7 4z" fill="#fff"><animateTransform attributeName="transform" type="rotate" from="0" to="-360" dur="6s" repeatCount="indefinite"/></path><circle r="3" fill="#ff6a50"/></g>`;
  pts.forEach(p=>{if(small&&p.hideSmall)return;g+=`<circle cx="${X(p.lo)}" cy="${Y(p.la)}" r="3.5" fill="${p.fc?'none':'#ff6a50'}" stroke="#ff6a50" stroke-width="1.5"/><text x="${X(p.lo)+(p.dx??10)}" y="${Y(p.la)+(p.dy??-10)}" fill="#ffd9cf" font-size="12" text-anchor="${p.a==='end'?'end':p.now&&small?'middle':'start'}">${esc(p.t)}</text>`;});
- g+=`<text x="${W-10}" y="${H-10}" text-anchor="end" fill="#9fc0bc" font-size="11">${esc(small?'Schematic · '+FIX:'Schematic — '+FIX+', not an official track')}</text>`;
+ g+=`<text x="${W-10}" y="${H-10}" text-anchor="end" fill="#9a9a9a" font-size="11">${esc(small?'Schematic · '+FIX:'Schematic — '+FIX+', not an official track')}</text>`;
  s.innerHTML=g;
  s.querySelectorAll('text').forEach(t=>{const b=t.getBBox();let m=0;if(b.x<4)m=4-b.x;else if(b.x+b.width>W-4)m=W-4-b.x-b.width;if(m)t.setAttribute('x',+t.getAttribute('x')+m);});
 };
@@ -546,6 +559,7 @@ const pull=()=>fetch('track.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok
  if(!j||!Array.isArray(j.track)||!j.track.length)return;
  track=j.track.map(p=>({la:num(p.la),lo:num(p.lo),t:String(p.t||''),dx:num(p.dx),dy:num(p.dy),a:p.a==='end'?'end':'',now:!!p.now,fc:!!p.fc,hideSmall:!!p.hideSmall})).filter(p=>p.la!==undefined&&p.lo!==undefined);
  if(j.fix)FIX=String(j.fix);if(j.updated)UPDATED=String(j.updated);
+ if(j.alert&&typeof j.alert==='object'){ALERT={l:String(j.alert.l||'orange'),t:String(j.alert.t||'Warning'),a:String(j.alert.a||''),m:String(j.alert.m||''),u:String(j.alert.u||'')};drawAlert();}
  if(Array.isArray(j.countdown)){const c=j.countdown.filter(e=>e&&!isNaN(Date.parse(e.at))).map(e=>({at:String(e.at),l:String(e.l||'')})).slice(0,6);if(c.length){CD=c;drawCDList();tick();}}
  setUpd();draw();
 }).catch(()=>{});
@@ -555,17 +569,17 @@ const drawSea=()=>{
  const W=sv.clientWidth,H=sv.clientHeight;if(!W||!H)return;
  const sm=W<480,top=22,bot=H-30,L=sm?36:46,R=W-10,Y=m=>bot-(m/3.6)*(bot-top),ix=L+(R-L)*(sm?0.5:0.56);
  let g='<defs><pattern id="hz" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#ff6a50" stroke-opacity=".35" stroke-width="3"/></pattern></defs>';
- [0,1,2,3].forEach(m=>{g+=`<line x1="${L}" x2="${R}" y1="${Y(m)}" y2="${Y(m)}" stroke="#fff" stroke-opacity=".08"/><text x="${L-6}" y="${Y(m)+4}" text-anchor="end" fill="#9fc0bc" font-size="11">${m} m</text>`;});
- g+=`<rect x="${L}" y="${Y(.4)}" width="${ix-L}" height="${bot-Y(.4)}" fill="#1f8a8f" fill-opacity=".6"/>`;
+ [0,1,2,3].forEach(m=>{g+=`<line x1="${L}" x2="${R}" y1="${Y(m)}" y2="${Y(m)}" stroke="#fff" stroke-opacity=".08"/><text x="${L-6}" y="${Y(m)+4}" text-anchor="end" fill="#9a9a9a" font-size="11">${m} m</text>`;});
+ g+=`<rect x="${L}" y="${Y(.4)}" width="${ix-L}" height="${bot-Y(.4)}" fill="#2a6fb0" fill-opacity=".6"/>`;
  g+=`<path d="M${ix-34} ${bot} L${ix} ${Y(1.25)} L${R} ${Y(1.25)} L${R} ${bot} Z" fill="#e3d3a8"/>`;
  const hx=ix+(R-ix)*0.18,hw=Math.min(34,(R-ix)*0.2),hh=hw*0.7,gy=Y(1.25);
  g+=`<rect x="${hx}" y="${gy-hh}" width="${hw}" height="${hh}" fill="#f4f1e8"/><path d="M${hx-4} ${gy-hh} L${hx+hw/2} ${gy-hh-hw*0.45} L${hx+hw+4} ${gy-hh}Z" fill="#c2553f"/><rect x="${hx+hw*1.6}" y="${gy-hh*0.9}" width="${hw*0.8}" height="${hh*0.9}" fill="#f4f1e8"/>`;
  g+=`<rect x="${L}" y="${Y(3)}" width="${R-L}" height="${Y(2)-Y(3)}" fill="url(#hz)"/><rect x="${L}" y="${Y(3)}" width="${R-L}" height="${Y(2)-Y(3)}" fill="#ff6a50" fill-opacity=".14"/><line x1="${L}" x2="${R}" y1="${Y(3)}" y2="${Y(3)}" stroke="#ff6a50" stroke-dasharray="4 4"/><line x1="${L}" x2="${R}" y1="${Y(2)}" y2="${Y(2)}" stroke="#ff6a50" stroke-dasharray="4 4"/>`;
  g+=`<text x="${L+8}" y="${Y(3)-8}" fill="#ffd9cf" font-size="12">${sm?'+ waves 3.4–4.6 m at sea':'+ waves of 3.4–4.6 m on the open sea, breaking on the reef'}</text>`;
  g+=`<text x="${L+8}" y="${Y(3)+17}" fill="#fff" font-size="13" font-weight="600">${sm?'Surge on high tide: 2–3 m':'Storm surge on a spring high tide: about 2–3 m'}</text>`;
- g+=`<text x="${L+8}" y="${Y(.4)-7}" fill="#cfe3e0" font-size="12">${sm?'High tide 0.4 m':'High tide 0.4 m (Malé, 02:15 Fri)'}</text>`;
+ g+=`<text x="${L+8}" y="${Y(.4)-7}" fill="#d4d4d4" font-size="12">${sm?'High tide 0.4 m':'High tide 0.4 m (Malé, 02:15 Fri)'}</text>`;
  g+=`<text x="${R-8}" y="${gy+18}" text-anchor="end" fill="#5a4a24" font-size="12" font-weight="600">${sm?'Island ≈ 1–1.5 m':'Island ground ≈ 1–1.5 m'}</text>`;
- g+=`<text x="${L+8}" y="${bot+18}" fill="#9fc0bc" font-size="11">Mean sea level = 0 m</text>`;
+ g+=`<text x="${L+8}" y="${bot+18}" fill="#9a9a9a" font-size="11">Mean sea level = 0 m</text>`;
  sv.innerHTML=g;
 };
 const rs=new ResizeObserver(drawSea);rs.observe(sv);
