@@ -49,7 +49,7 @@ a{color:inherit}
    <p>A severe cyclonic storm, expected to pass over the central atolls between Vaavu and Laamu on Friday morning, 11 December, bringing about 18 hours of intense wind, rain and very high seas.</p>
    <p class="upd">Compiled 10 Dec 2026, 12:46 MVT from Maldives Meteorological Service (MMS), IMD and news reports. Conditions change fast — always check the official alerts linked below.</p>
   </div>
-  <div class="fig map" role="img" aria-label="Schematic map of the Maldives atoll chain with Cyclone Kaani's approximate position 510 km southeast of Malé and its forecast track crossing between Vaavu and Laamu atolls on Friday.">
+  <div class="fig map" role="img" aria-label="Schematic map of the Maldives atoll chain with Cyclone Kaani's position at 05:00 on 10 December, about 450 km southeast of Malé at 1.5°N 76.5°E, and its forecast track crossing the central-southern atolls within the 1.5–3.0°N zone on Friday.">
    <svg id="map"></svg>
   </div>
  </div>
@@ -68,11 +68,11 @@ a{color:inherit}
   <div class="figs">
    <div class="r"><b>60–65 mph</b><span>Sustained winds near the centre (≈95–105 km/h)</span></div>
    <div class="r"><b>71 mph</b><span>Gusts near the centre (≈115 km/h)</span></div>
-   <div><b>510 km</b><span>Southeast of Malé at 5:40am Thu, moving west-southwest</span></div>
+   <div><b>510 km</b><span>Southeast of Malé in the MMS alert at 5:40am Thu, moving west-southwest</span></div>
    <div><b>11–15 ft</b><span>Wave heights expected during the crossing</span></div>
    <div><b>1.5–2.5 m</b><span>Possible storm surge above tide (IMD) — low-lying areas may flood</span></div>
    <div><b>~18 hrs</b><span>Of intense weather as the core passes over</span></div>
-   <div><b>450 km</b><span>Later Thursday: southeast of Malé, moving west-northwest at about 12 km/h (local reporting)</span></div>
+   <div><b>450 km</b><span>Southeast of Malé at 1.5°N 76.5°E in the IMD fix for 05:00 Thu, moving west-northwest at about 12 km/h</span></div>
    <div><b>1.5–3.0°N</b><span>Latitude band of the forecast crossing, Friday morning to afternoon</span></div>
   </div>
   <p class="note">Kaani may strengthen to a very severe cyclonic storm by Thursday night, local media report. It is the first system of its kind to cross the Maldives since about 1877, meteorologists say. A second storm, Cyclone Bertrand, is more than 1,000 km away, but forecasters say the two are influencing each other.</p>
@@ -277,7 +277,7 @@ document.getElementById('gust').innerHTML=gust.map(([d,g])=>`<div class="row"><s
 
 const atolls=[["Haa Alifu",6.95,73.0],["Haa Dhaalu",6.6,73.05],["Shaviyani",6.3,73.2],["Noonu",5.85,73.35],["Raa",5.55,72.95],["Lhaviyani",5.4,73.5],["Baa",5.1,73.05],["Kaafu",4.3,73.45],["Alifu",3.95,72.85],["Vaavu",3.45,73.55],["Faafu",3.2,72.95],["Meemu",2.95,73.5],["Dhaalu",2.8,72.95],["Thaa",2.35,73.1],["Laamu",1.9,73.45],["Gaafu Alifu",0.75,73.3],["Gaafu Dhaalu",0.4,73.15],["Fuvahmulah",-0.3,73.43],["Addu",-0.63,73.15]];
 const labelled=new Set(["Haa Alifu","Raa","Baa","Kaafu","Vaavu","Meemu","Thaa","Laamu","Gaafu Alifu","Addu"]);
-const track=[[3.2,79.6,"8 Dec · named"],[1.6,76.1,"Thu 5:40am · 510 km SE"],[2.6,73.5,"Fri morning · crossing"],[3.3,71.6,"Sun · weakening"]];
+const track=[[3.2,79.6,"8 Dec · named"],[1.5,76.5,"Thu 5am · 450 km SE"],[2.3,73.4,"Fri morning · crossing"],[3.0,71.6,"Sun · weakening"]];
 const s=document.getElementById('map');
 const draw=()=>{
  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
@@ -288,6 +288,7 @@ const draw=()=>{
  let g='<defs><radialGradient id="eye"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".25" stop-color="#ff6a50" stop-opacity=".7"/><stop offset="1" stop-color="#ff6a50" stop-opacity="0"/></radialGradient><marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff6a50"/></marker></defs>';
  for(let la=0;la<=7;la+=1)g+=`<line x1="0" x2="${W}" y1="${Y(la)}" y2="${Y(la)}" stroke="#ffffff" stroke-opacity=".06"/>`;
  g+=`<line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="#ffffff" stroke-opacity=".18" stroke-dasharray="4 6"/><text x="8" y="${Y(0)-6}" fill="#9fc0bc" font-size="12">Equator</text>`;
+ g+=`<rect x="0" y="${Y(3.0)}" width="${W}" height="${Y(1.5)-Y(3.0)}" fill="#ff6a50" fill-opacity=".12"/><line x1="0" x2="${W}" y1="${Y(3.0)}" y2="${Y(3.0)}" stroke="#ff6a50" stroke-opacity=".45" stroke-dasharray="3 5"/><line x1="0" x2="${W}" y1="${Y(1.5)}" y2="${Y(1.5)}" stroke="#ff6a50" stroke-opacity=".45" stroke-dasharray="3 5"/><text x="8" y="${Y(1.5)+16}" fill="#ffd9cf" font-size="11">Forecast crossing zone 1.5–3.0°N</text>`;
  const r=Math.max(4,sc*0.16);
  atolls.forEach(([n,la,lo])=>{g+=`<ellipse cx="${X(lo)}" cy="${Y(la)}" rx="${r*0.8}" ry="${r}" fill="none" stroke="#7fd6cf" stroke-width="2"/><ellipse cx="${X(lo)}" cy="${Y(la)}" rx="${r*0.8}" ry="${r}" fill="#7fd6cf" fill-opacity=".18"/>`;
   if(labelled.has(n)&&!(small&&["Raa","Thaa","Gaafu Alifu"].includes(n)))g+=`<text x="${X(lo)-r-6}" y="${Y(la)+4}" text-anchor="end" fill="#cfe3e0" font-size="12">${n}</text>`;});
@@ -297,7 +298,7 @@ const draw=()=>{
  g+=`<path d="${d}" fill="none" stroke="#ff6a50" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" marker-end="url(#ar)"/>`;
  const now=track[1];g+=`<circle cx="${X(now[1])}" cy="${Y(now[0])}" r="${sc*0.75}" fill="url(#eye)"/><g transform="translate(${X(now[1])} ${Y(now[0])})"><path d="M0-14a14 14 0 0 1 12 7l-5 3a8 8 0 0 0-7-4zM0 14a14 14 0 0 1-12-7l5-3a8 8 0 0 0 7 4z" fill="#fff"><animateTransform attributeName="transform" type="rotate" from="0" to="-360" dur="6s" repeatCount="indefinite"/></path><circle r="3" fill="#ff6a50"/></g>`;
  pts.forEach(([la,lo,t],i)=>{if(small&&i===0)return;const right=i===1||i===0;const tx=right?X(lo)+(i===1?20:10):X(lo)+10;g+=`<circle cx="${X(lo)}" cy="${Y(la)}" r="3.5" fill="#ff6a50"/><text x="${tx}" y="${Y(la)+(i===2?-12:i===1?28:-10)}" fill="#ffd9cf" font-size="12" text-anchor="${i===1&&small?'middle':'start'}">${t}</text>`;});
- g+=`<text x="${W-10}" y="${H-10}" text-anchor="end" fill="#9fc0bc" font-size="11">Schematic — not an official track</text>`;
+ g+=`<text x="${W-10}" y="${H-10}" text-anchor="end" fill="#9fc0bc" font-size="11">${small?'Schematic · IMD fix 05:00 MVT':'Schematic — IMD position 05:00 MVT 10 Dec, not an official track'}</text>`;
  s.innerHTML=g;
 };
 const ro=new ResizeObserver(draw);ro.observe(s);
