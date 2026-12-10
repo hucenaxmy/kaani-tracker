@@ -39,6 +39,17 @@ a{color:inherit}
 .hero p{font-size:17px;max-width:46ch;margin:0 0 10px;color:#cfe3e0}
 .upd{font-size:13px;color:#9fc0bc}
 .map{min-height:420px;border-radius:10px;background:#0a3338}
+.cd{margin:18px 0 0;padding:14px 16px;border-radius:10px;background:#0a3338;border:1px solid #1f5a60;max-width:520px}
+.cdl{font-size:14px;color:#cfe3e0}
+.cdn{font:700 clamp(36px,5vw,50px)/1.05 "Barlow Condensed",sans-serif;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;margin:4px 0 2px}
+.cdn small{font-size:.48em;color:#9fc0bc;margin:0 10px 0 2px;font-weight:500}
+.cdm{list-style:none;margin:10px 0 0;padding:10px 0 0;border-top:1px solid #1f5a60;display:grid;gap:5px;font-size:14px;color:#cfe3e0}
+.cdm li{display:flex;justify-content:space-between;gap:12px}
+.cdm li.done{opacity:.45}
+.cdm li.next{color:#fff;font-weight:600}
+.cdm time{white-space:nowrap;color:#ffd23f;font-variant-numeric:tabular-nums}
+.cdm li.done time{color:inherit}
+.cds{font-size:12px;color:#9fc0bc;margin-top:8px}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.map{min-height:360px}}
 </style>
 <header class="band hero">
@@ -48,6 +59,12 @@ a{color:inherit}
    <h1>Cyclone Kaani is crossing the Maldives</h1>
    <p>A severe cyclonic storm, expected to pass over the central atolls between Vaavu and Laamu on Friday morning, 11 December, bringing about 18 hours of intense wind, rain and very high seas.</p>
    <p class="upd">Compiled 10 Dec 2026, 12:46 MVT from Maldives Meteorological Service (MMS), IMD and news reports. Conditions change fast — always check the official alerts linked below.</p>
+   <div class="cd">
+    <div class="cdl" id="cdl">Counting down to the storm</div>
+    <div class="cdn" id="cdn" role="timer" aria-live="off">—</div>
+    <ol class="cdm" id="cdm"></ol>
+    <div class="cds" id="cds">Forecast times in Maldives time (MVT). The storm's timing can shift by several hours.</div>
+   </div>
   </div>
   <div class="fig map" role="img" aria-label="Schematic map of the Maldives atoll chain with Cyclone Kaani's position at 05:00 on 10 December, about 450 km southeast of Malé at 1.5°N 76.5°E, and its forecast track crossing the central-southern atolls within the 1.5–3.0°N zone on Friday.">
    <svg id="map"></svg>
@@ -378,6 +395,26 @@ let track=[
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const setUpd=()=>{document.getElementById('mapupd').textContent='Map last updated '+UPDATED+' · '+FIX;};
 setUpd();
+let CD=[
+ {at:"2026-12-11T00:00:00+05:00",l:"Worst winds and seas begin (MET)"},
+ {at:"2026-12-11T05:00:00+05:00",l:"Centre starts crossing (IMD window opens)"},
+ {at:"2026-12-11T12:00:00+05:00",l:"Crossing window closes (IMD)"},
+ {at:"2026-12-11T18:00:00+05:00",l:"Worst conditions forecast to end (MET)"}
+];
+const fmtT=new Intl.DateTimeFormat('en-GB',{timeZone:'Indian/Maldives',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const p2=n=>String(n).padStart(2,'0');
+const drawCDList=()=>{document.getElementById('cdm').innerHTML=CD.map((e,i)=>`<li data-i="${i}"><span>${esc(e.l)}</span><time>${esc(fmtT.format(new Date(e.at)))}</time></li>`).join('');};
+const tick=()=>{
+ const now=Date.now(),ts=CD.map(e=>Date.parse(e.at));
+ const ni=ts.findIndex(t=>t>now);
+ document.querySelectorAll('#cdm li').forEach(li=>{const i=+li.dataset.i;li.className=ts[i]<=now?'done':i===ni?'next':'';});
+ const L=document.getElementById('cdl'),N=document.getElementById('cdn');
+ if(ni<0){L.textContent='The forecast storm window has passed';N.textContent='Check official alerts';return;}
+ let s=Math.max(0,Math.floor((ts[ni]-now)/1000));const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;
+ L.textContent=CD[ni].l.replace(/ \((MET|IMD)[^)]*\)/,'')+' in';
+ N.innerHTML=(d?`${d}<small>d</small>`:'')+`${d?p2(h):h}<small>h</small>${p2(m)}<small>m</small>${p2(s)}<small>s</small>`;
+};
+drawCDList();tick();setInterval(tick,1000);
 let ISL={updated:"10 Dec 2026, 14:40 MVT",note:"Rain and gust figures are weather-model forecasts for one island in each atoll. Models smooth out the storm's core, so expect much stronger winds where it passes, and treat the rain totals as a sign of flood risk rather than exact amounts.",rows:[
  {atoll:"Laamu",island:"Fonadhoo",now:"Heavy rain",rain:"~18 in",gust:"30 mph",level:1,report:"IMD expects the centre to cross Laamu, close to Kaddhoo, between Friday morning and noon (local report, unconfirmed). Told to finish preparations."},
  {atoll:"Thaa",island:"Veymandoo",now:"Heavy rain",rain:"~12.7 in",gust:"25 mph",level:1,report:"Inside the forecast crossing band. Told to finish preparations."},
@@ -433,6 +470,7 @@ const pull=()=>fetch('track.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok
  if(!j||!Array.isArray(j.track)||!j.track.length)return;
  track=j.track.map(p=>({la:num(p.la),lo:num(p.lo),t:String(p.t||''),dx:num(p.dx),dy:num(p.dy),a:p.a==='end'?'end':'',now:!!p.now,fc:!!p.fc,hideSmall:!!p.hideSmall})).filter(p=>p.la!==undefined&&p.lo!==undefined);
  if(j.fix)FIX=String(j.fix);if(j.updated)UPDATED=String(j.updated);
+ if(Array.isArray(j.countdown)){const c=j.countdown.filter(e=>e&&!isNaN(Date.parse(e.at))).map(e=>({at:String(e.at),l:String(e.l||'')})).slice(0,6);if(c.length){CD=c;drawCDList();tick();}}
  setUpd();draw();
 }).catch(()=>{});
 pull();setInterval(pull,600000);
