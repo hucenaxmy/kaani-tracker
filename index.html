@@ -297,7 +297,7 @@ const draw=()=>{
  const d=pts.map(([la,lo],i)=>(i?'L':'M')+X(lo)+' '+Y(la)).join(' ');
  g+=`<path d="${d}" fill="none" stroke="#ff6a50" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" marker-end="url(#ar)"/>`;
  const now=track[1];g+=`<circle cx="${X(now[1])}" cy="${Y(now[0])}" r="${sc*0.75}" fill="url(#eye)"/><g transform="translate(${X(now[1])} ${Y(now[0])})"><path d="M0-14a14 14 0 0 1 12 7l-5 3a8 8 0 0 0-7-4zM0 14a14 14 0 0 1-12-7l5-3a8 8 0 0 0 7 4z" fill="#fff"><animateTransform attributeName="transform" type="rotate" from="0" to="-360" dur="6s" repeatCount="indefinite"/></path><circle r="3" fill="#ff6a50"/></g>`;
- pts.forEach(([la,lo,t],i)=>{if(small&&i===0)return;const right=i===1||i===0;const tx=right?X(lo)+(i===1?20:10):X(lo)+10;g+=`<circle cx="${X(lo)}" cy="${Y(la)}" r="3.5" fill="#ff6a50"/><text x="${tx}" y="${Y(la)+(i===2?-12:i===1?28:-10)}" fill="#ffd9cf" font-size="12" text-anchor="${i===1&&small?'middle':'start'}">${t}</text>`;});
+ pts.forEach(([la,lo,t],i)=>{if(small&&i===0)return;const tx=i===3?X(lo)-10:i===2?X(lo)+14:i===1?X(lo)+20:X(lo)+10;g+=`<circle cx="${X(lo)}" cy="${Y(la)}" r="3.5" fill="#ff6a50"/><text x="${tx}" y="${Y(la)+(i===2?-6:i===1?28:i===3?4:-10)}" fill="#ffd9cf" font-size="12" text-anchor="${i===3?'end':i===1&&small?'middle':'start'}">${t}</text>`;});
  g+=`<text x="${W-10}" y="${H-10}" text-anchor="end" fill="#9fc0bc" font-size="11">${small?'Schematic · IMD fix 05:00 MVT':'Schematic — IMD position 05:00 MVT 10 Dec, not an official track'}</text>`;
  s.innerHTML=g;
 };
