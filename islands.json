@@ -1,5 +1,5 @@
 {
- "updated": "10 Dec 2026, 17:10 MVT",
+ "updated": "10 Dec 2026, 17:50 MVT",
  "note": "Rain covers tonight and Friday daytime; gusts are the strongest in that window. Both are weather-model forecasts for one island in each atoll. Models smooth out the storm's core, so expect much stronger winds where it passes, and treat rain totals as a sign of flood risk rather than exact amounts.",
  "rows": [
   {
@@ -9,7 +9,7 @@
    "rain": "~6.9 in",
    "gust": "34 mph",
    "level": 1,
-   "report": "The Met Office expects the heaviest rain and strongest winds between Meemu and Laamu, and IMD has the centre crossing Laamu near Kadhdhoo between Friday morning and noon. At midday the storm was roughly 220–260 km to the east.",
+   "report": "Residents of exposed parts of Laamu are being moved to shelters, and soldiers and police have been sent to the atoll after a national disaster was declared this afternoon. The Met Office's 4:30pm alert put the storm about 290 km east-southeast of Kadhdhoo, still forecast to cross near Kadhdhoo on Friday morning to noon; Isdhoo is rated at extreme flood risk.",
    "days": [
     {
      "d": "Thu",
@@ -45,7 +45,7 @@
    "rain": "~9.5 in",
    "gust": "28 mph",
    "level": 1,
-   "report": "Inside the forecast crossing band, with the wettest night of the week ahead. Councils and boat operators were told to finish preparations.",
+   "report": "Residents are being moved to safe shelters and security forces have been deployed ahead of the crossing. All sea travel is halted from 5pm Thursday to 5pm Friday.",
    "days": [
     {
      "d": "Thu",
@@ -81,7 +81,7 @@
    "rain": "~8.1 in",
    "gust": "29 mph",
    "level": 1,
-   "report": "Muli had the most rain of any island in the storm's path over the past day, with flooding across the island this morning (local report, unconfirmed). It sits in the zone the Met Office expects to be hit hardest.",
+   "report": "Muli flooded this morning after the heaviest rain of any island in the storm's path (local report, unconfirmed). The Met Office's orange alert covers Vaavu to Laamu until 11pm, and eastern-rim islands are rated at very high flood risk.",
    "days": [
     {
      "d": "Thu",
@@ -117,7 +117,7 @@
    "rain": "~9.2 in",
    "gust": "27 mph",
    "level": 2,
-   "report": "Very heavy rain is forecast tonight. Islands on the eastern rim face the storm first and take the worst of the waves.",
+   "report": "Under the Met Office's orange alert (Vaavu to Laamu) until 11pm, with very heavy rain forecast tonight. Boats are barred from sailing until 5pm Friday.",
    "days": [
     {
      "d": "Thu",
@@ -153,7 +153,7 @@
    "rain": "~8.3 in",
    "gust": "29 mph",
    "level": 2,
-   "report": "Roads in Malé flooded during heavy rain at midday, and the city council is handing out sandbags. The main seaplane operator, TMA, has suspended flights.",
+   "report": "Shelters are open at Aminiyya School (Malé), Rehendhi and Salahuddin schools (Hulhumalé) and Muhiyyuddin School (Villimalé). Seaplanes are grounded, Velana stays open for now, and Sinamalé Bridge will close if a red alert is issued.",
    "days": [
     {
      "d": "Thu",
@@ -189,7 +189,7 @@
    "rain": "~0.5 in",
    "gust": "26 mph",
    "level": 3,
-   "report": "South of the main rain band, but gusty, with rough seas.",
+   "report": "South of the main rain band, but gusty with rough seas. Southern airports are closed under a notice to airmen.",
    "days": [
     {
      "d": "Thu",
