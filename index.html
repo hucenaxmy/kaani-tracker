@@ -126,6 +126,17 @@ a{color:inherit}
 .isl td.r{color:var(--soft);font-size:14px;max-width:46ch}
 .isl .lv{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
 .isl small{display:block;color:var(--soft);font-size:13px;margin-left:18px}
+.fc5{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:12px}
+.fc5 .c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.fc5 h4{margin:0 0 10px;font:700 19px/1.1 "Barlow Condensed",sans-serif;display:flex;align-items:baseline;gap:8px}
+.fc5 h4 span{font:400 13px Barlow,sans-serif;color:var(--soft)}
+.fc5 .lv{display:inline-block;width:10px;height:10px;border-radius:50%;align-self:center}
+.fc5 .bars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:end;height:112px;border-bottom:1px solid var(--line)}
+.fc5 .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.fc5 .bars i{display:block;background:#1f8a8f;border-radius:3px 3px 0 0}
+.fc5 .bars b{font-size:12px;font-weight:600;margin-bottom:3px;font-variant-numeric:tabular-nums}
+.fc5 .lab{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center;font-size:12px;color:var(--soft);margin-top:6px;font-variant-numeric:tabular-nums}
+.fc5 .lab.g{color:var(--red);font-weight:600;margin-top:2px}
 .lvkey{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--soft);margin:0 0 12px}
 @media(max-width:700px){.isl thead{display:none}.isl tr{display:grid;padding:10px 14px;border-top:1px solid var(--line)}.isl tr:first-child{border-top:0}.isl td{border:0;padding:3px 0;text-align:left!important;max-width:none}.isl td[data-l]::before{content:attr(data-l);display:inline-block;width:8.5em;color:var(--soft);font-weight:400;font-size:13px}}
 </style>
@@ -135,6 +146,11 @@ a{color:inherit}
   <div class="lvkey"><span><i class="lv" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#e0412b;margin-right:6px"></i>In the crossing zone</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#f0997b;margin-right:6px"></i>Exposed</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#1f8a8f;margin-right:6px"></i>Edge of the storm</span></div>
   <table class="isl"><thead><tr><th>Atoll · island</th><th>Now</th><th style="text-align:right">Rain, today + tonight</th><th style="text-align:right">Top forecast gust</th><th>Reports</th></tr></thead><tbody id="islrows"></tbody></table>
   <p class="note" id="islnote"></p>
+  <div id="isl5w" hidden>
+   <h3 style="font-size:24px;margin:32px 0 4px">Five-day outlook by island</h3>
+   <p class="note" style="margin:0 0 4px">Bars show inches of rain per day (day and night together), on the same scale for every island. The red figure under each day is the strongest forecast gust in mph.</p>
+   <div class="fc5" id="isl5"></div>
+  </div>
  </div>
 </section>
 
@@ -322,11 +338,15 @@ const LV={1:'#e0412b',2:'#f0997b',3:'#1f8a8f'};
 const drawIsl=()=>{
  document.getElementById('islrows').innerHTML=ISL.rows.map(r=>`<tr><td><i class="lv" style="background:${LV[r.level]||'#9db5b3'}"></i><b>${esc(r.atoll)}</b><small>${esc(r.island)}</small></td><td data-l="Now">${esc(r.now)}</td><td class="n" data-l="Rain">${esc(r.rain)}</td><td class="n" data-l="Top gust">${esc(r.gust)}</td><td class="r">${esc(r.report)}</td></tr>`).join('');
  document.getElementById('islnote').textContent=ISL.note+' Last updated '+ISL.updated+'.';
+ const all=ISL.rows.filter(r=>Array.isArray(r.days)&&r.days.length);
+ document.getElementById('isl5w').hidden=!all.length;
+ const mx=Math.max(1,...all.flatMap(r=>r.days.map(d=>+d.rain||0)));
+ document.getElementById('isl5').innerHTML=all.map(r=>`<div class="c"><h4><i class="lv" style="background:${LV[r.level]||'#9db5b3'}"></i>${esc(r.atoll)}<span>${esc(r.island)}</span></h4><div class="bars">${r.days.map(d=>{const v=+d.rain||0;return `<div><b>${v.toFixed(1)}</b><i style="height:${Math.max(2,Math.round(v/mx*84))}px"></i></div>`}).join('')}</div><div class="lab">${r.days.map(d=>`<span>${esc(d.d)}</span>`).join('')}</div><div class="lab g">${r.days.map(d=>`<span>${esc(d.gust)}</span>`).join('')}</div></div>`).join('');
 };
 drawIsl();
 const pullIsl=()=>fetch('islands.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
  if(!j||!Array.isArray(j.rows)||!j.rows.length)return;
- ISL={updated:String(j.updated||ISL.updated),note:String(j.note||ISL.note),rows:j.rows.map(r=>({atoll:String(r.atoll||''),island:String(r.island||''),now:String(r.now||'—'),rain:String(r.rain||'—'),gust:String(r.gust||'—'),level:Number(r.level)||4,report:String(r.report||'')}))};
+ ISL={updated:String(j.updated||ISL.updated),note:String(j.note||ISL.note),rows:j.rows.map(r=>({atoll:String(r.atoll||''),island:String(r.island||''),now:String(r.now||'—'),rain:String(r.rain||'—'),gust:String(r.gust||'—'),level:Number(r.level)||4,report:String(r.report||''),days:Array.isArray(r.days)?r.days.slice(0,5).map(d=>({d:String(d.d||''),rain:Number(d.rain)||0,gust:String(d.gust??'')})):null}))};
  drawIsl();
 }).catch(()=>{});
 pullIsl();setInterval(pullIsl,600000);
