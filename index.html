@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyclone Kaani tracker</title>
+<meta name="claude:search" content="An information page about Severe Cyclonic Storm Kaani and its crossing of the Maldives in December 2026. It shows a schematic track map, the latest official alert figures, a timeline, a Malé rain and wind forecast, safety steps and emergency numbers. Styled like a marine weather bulletin with deep sea tones and a storm-red track.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, urgent public-safety bulletin
+   IDEA: a marine weather bulletin / storm-track chart pinned at a harbour office
+   PICTURE: schematic map of the atoll chain with Kaani's track crossing between Vaavu and Laamu
+   COLOUR and TYPE: deep sea teal ground, sea-foam paper, storm red track, alert yellow only for the alert; Barlow Condensed + Barlow
+   LAYOUT: full-bleed sea hero with status and map, figures strip, timeline, forecast rows, actions, contacts, sources */
+:root{color-scheme:light dark;--bg:light-dark(#eef5f3,#071c1f);--ink:light-dark(#0a2628,#e4efed);--soft:light-dark(#4a6466,#9db5b3);--sea:light-dark(#0d4248,#0a2e33);--seaink:#e8f4f2;--card:light-dark(#ffffff,#0e2a2e);--line:light-dark(#cfe0dc,#1f4247);--red:light-dark(#e0412b,#ff6a50);--yel:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,38px);margin-bottom:18px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:inherit}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--sea);color:var(--seaink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:center}
+.chip{display:inline-flex;gap:8px;align-items:center;background:var(--yel);color:#2a2100;font-weight:600;font-size:14px;padding:6px 12px;border-radius:4px}
+.chip i{width:8px;height:8px;border-radius:50%;background:#2a2100;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.hero h1{font-size:clamp(40px,6vw,64px);margin:16px 0 12px}
+.hero p{font-size:17px;max-width:46ch;margin:0 0 10px;color:#cfe3e0}
+.upd{font-size:13px;color:#9fc0bc}
+.map{min-height:420px;border-radius:10px;background:#0a3338}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.map{min-height:360px}}
+</style>
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <span class="chip"><i></i>Yellow alert · whole country</span>
+   <h1>Cyclone Kaani is crossing the Maldives</h1>
+   <p>A severe cyclonic storm, expected to pass over the central atolls between Vaavu and Laamu on Friday morning, 11 December, bringing about 18 hours of intense wind, rain and very high seas.</p>
+   <p class="upd">Compiled 10 Dec 2026, 12:46 MVT from Maldives Meteorological Service (MMS), IMD and news reports. Conditions change fast — always check the official alerts linked below.</p>
+  </div>
+  <div class="fig map" role="img" aria-label="Schematic map of the Maldives atoll chain with Cyclone Kaani's approximate position 510 km southeast of Malé and its forecast track crossing between Vaavu and Laamu atolls on Friday.">
+   <svg id="map"></svg>
+  </div>
+ </div>
+</header>
+
+<style>
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.figs div{background:var(--card);padding:20px}
+.figs b{display:block;font:700 clamp(30px,4vw,40px)/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.figs span{font-size:14px;color:var(--soft)}
+.figs .r b{color:var(--red)}
+</style>
+<section class="band">
+ <div class="wrap">
+  <h2>Kaani at a glance</h2>
+  <div class="figs">
+   <div class="r"><b>60–65 mph</b><span>Sustained winds near the centre (≈95–105 km/h)</span></div>
+   <div class="r"><b>71 mph</b><span>Gusts near the centre (≈115 km/h)</span></div>
+   <div><b>510 km</b><span>Southeast of Malé at 5:40am Thu, moving west-southwest</span></div>
+   <div><b>11–15 ft</b><span>Wave heights expected during the crossing</span></div>
+   <div><b>1.5–2.5 m</b><span>Possible storm surge above tide (IMD) — low-lying areas may flood</span></div>
+   <div><b>~18 hrs</b><span>Of intense weather as the core passes over</span></div>
+   <div><b>450 km</b><span>Later Thursday: southeast of Malé, moving west-northwest at about 12 km/h (local reporting)</span></div>
+   <div><b>1.5–3.0°N</b><span>Latitude band of the forecast crossing, Friday morning to afternoon</span></div>
+  </div>
+  <p class="note">Kaani may strengthen to a very severe cyclonic storm by Thursday night, local media report. It is the first system of its kind to cross the Maldives since about 1877, meteorologists say. A second storm, Cyclone Bertrand, is more than 1,000 km away, but forecasters say the two are influencing each other.</p>
+ </div>
+</section>
+
+<style>
+.wind{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.wind div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;border-top:4px solid var(--red)}
+.wind div.lo{border-top-color:#1f8a8f}
+.wind time{font-weight:600;font-size:15px}
+.wind b{display:block;font:700 30px/1.1 "Barlow Condensed",sans-serif;margin:6px 0 2px;white-space:nowrap}
+.wind span{font-size:14px;color:var(--soft)}
+.tiers{display:grid;gap:10px;margin-top:8px}
+.tier{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;padding:12px 16px;border-radius:8px;background:var(--card);border:1px solid var(--line)}
+.tier strong{font:700 20px/1.1 "Barlow Condensed",sans-serif}
+.tier .p{display:flex;flex-wrap:wrap;gap:8px}
+.tier .p span{padding:4px 10px;border-radius:999px;font-size:14px;font-weight:500;white-space:nowrap}
+.t1 .p span{background:var(--red);color:#fff}.t2 .p span{background:light-dark(#f6c2b7,#6b2a20);color:light-dark(#6b1d10,#ffd9cf)}
+.t3 .p span{background:light-dark(#d5ebe8,#1b474c);color:light-dark(#0d4248,#cfe3e0)}.t4 .p span{background:light-dark(#e6eeec,#14353a);color:var(--soft)}
+@media(max-width:600px){.tier{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>Wind forecast as Kaani passes</h2>
+  <div class="wind">
+   <div class="lo"><time>Thursday now</time><b>75–85 km/h</b><span>Sustained winds across the country, gusting to 95 km/h</span></div>
+   <div><time>Thursday night</time><b>90–100 km/h</b><span>Gusts to 110 km/h</span></div>
+   <div><time>Thu midday to Fri evening</time><b>110–120 km/h</b><span>Peak danger, with gusts up to 130 km/h</span></div>
+   <div class="lo"><time>Saturday morning</time><b>80–90 km/h</b><span>Gusts to 100 km/h, then slowly easing</span></div>
+  </div>
+  <p class="note">Country-wide figures from local reporting (Raajje.mv), based on the official outlook. Winds will be strongest near the storm's centre.</p>
+
+  <h2 style="margin-top:40px">Which atolls are most at risk</h2>
+  <div class="tiers">
+   <div class="tier t1"><strong>Highest priority</strong><div class="p"><span>Laamu</span><span>Thaa</span><span>Gaafu Alifu</span></div></div>
+   <div class="tier t2"><strong>Second</strong><div class="p"><span>Dhaalu</span><span>Meemu</span><span>Gaafu Dhaalu</span></div></div>
+   <div class="tier t3"><strong>Third</strong><div class="p"><span>Faafu</span><span>Vaavu</span><span>Alif Dhaal</span><span>Fuvahmulah City</span><span>Addu City</span></div></div>
+   <div class="tier t4"><strong>Monitor</strong><div class="p"><span>Other central and northern atolls, including Kaafu and Malé</span></div></div>
+  </div>
+  <p class="note">Preparedness tiers from local reporting. The track runs through the central-southern atolls, so these are the islands with the most exposure. MMS also warns that swell surges and flooding can hit islands across the whole country.</p>
+ </div>
+</section>
+
+<style>
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:16px 0;border-top:1px solid var(--line)}
+.tl time{font:700 22px/1.1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.tl small{display:block;font:500 13px Barlow,sans-serif;color:var(--soft)}
+.tl li.now time{color:var(--red)}
+.tl li.now{border-top:3px solid var(--red)}
+.tl p{margin:0;max-width:70ch}
+@media(max-width:600px){.tl li{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>How the storm has unfolded</h2>
+  <ol class="tl">
+   <li><time>7 Dec<small>Monday</small></time><p>A low-pressure area southeast of Sri Lanka strengthens into a depression, drifting slowly west-southwest.</p></li>
+   <li><time>8 Dec<small>Tuesday evening</small></time><p>Upgraded to Cyclonic Storm and named Kaani — after a Maldivian beach tree — about 780 km east of Malé.</p></li>
+   <li><time>9 Dec<small>Wednesday</small></time><p>Kaani hits Sri Lanka, where more than 2,400 people are evacuated. The Maldives suspends all water sports; forecasters say it could be the first cyclonic storm to strike the country in nearly 150 years.</p></li>
+   <li class="now"><time>10 Dec<small>Thursday · today</small></time><p>MMS issues a country-wide yellow alert at 5:40am: Kaani is now a severe cyclonic storm 510 km southeast of Malé and still intensifying. Rain has begun. Schools close and civil servants work from home. Later in the day it is about 450 km out, heading west-northwest. Strong effects are expected from this afternoon and very high seas from this evening. It may become a very severe cyclonic storm overnight.</p></li>
+   <li><time>11 Dec<small>Friday morning</small></time><p>Forecast crossing between Vaavu and Laamu atolls, with the most intense core passing in the morning. Very high seas continue until midnight.</p></li>
+   <li><time>12 Dec<small>Saturday</small></time><p>Seas easing from very high to high by evening, though heavy showers continue.</p></li>
+   <li><time>13 Dec<small>Sunday</small></time><p>Kaani expected to weaken to a deep depression. Unsettled, wet weather may linger into the following week.</p></li>
+  </ol>
+ </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:72px minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:15px}
+.row .bar{height:22px;background:light-dark(#dbe9e6,#143a3f);border-radius:3px;overflow:hidden}
+.row .bar i{display:block;height:100%;border-radius:0 3px 3px 0}
+.row .v{text-align:right;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--soft);margin-top:12px}
+.forecast{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.forecast h3{font-size:24px;margin-bottom:14px}
+</style>
+<section class="band" style="background:light-dark(#e2eeeb,#0a2427)">
+ <div class="wrap">
+  <h2>What Malé can expect</h2>
+  <div class="two">
+   <div class="forecast"><h3>Rain, day and night (inches)</h3><div class="rows" id="rain"></div></div>
+   <div class="forecast"><h3>Strongest gust in the city (mph)</h3><div class="rows" id="gust"></div></div>
+  </div>
+  <p class="note">Point forecast for Malé from a weather model, fetched 10 Dec. Malé sits north of the forecast crossing, so the strongest winds near the storm's centre (gusts to 71 mph) may hit Vaavu, Meemu, Thaa and Laamu harder than these city figures suggest. MMS says the central region is likely to be worst hit, but the whole country will feel it.</p>
+ </div>
+</section>
+
+<style>
+.meas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 40px;list-style:none;margin:0;padding:0}
+.meas li{padding:14px 0;border-top:1px solid var(--line)}
+.meas b{display:block;font-weight:600}
+.meas span{font-size:15px;color:var(--soft)}
+.lk{margin-top:28px;padding:18px 20px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.lk h3{font-size:22px;margin-bottom:6px}.lk p{margin:0;font-size:15px;color:var(--soft)}
+</style>
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>What the government has done</h2>
+  <ul class="meas">
+   <li><b>Cyclone task force</b><span>Set up Monday under the Maldives National Defence Force (MNDF) to coordinate the national response.</span></li>
+   <li><b>Schools shut, shelters ready</b><span>Classes are suspended except for exams, and school trips are cancelled. Schools are being prepared as temporary emergency shelters.</span></li>
+   <li><b>Work from home</b><span>Civil servants can work from home. Court staff can too, while essential court services keep running.</span></li>
+   <li><b>Health emergency centre</b><span>The Ministry of Health has opened a Health Emergency Operations Centre.</span></li>
+   <li><b>Airport on emergency footing</b><span>Velana International stays open with enough staff to run it. It will close only if wind, poor visibility or other dangers make flying unsafe. Delays and cancellations are possible.</span></li>
+   <li><b>Sinamalé Bridge</b><span>The only bridge between Malé and the airport island, Hulhulé, will close if winds go above 40 mph.</span></li>
+   <li><b>No fishing until Monday</b><span>Fishermen are told not to go to sea until 23:00 on Monday 14 December.</span></li>
+   <li><b>Sea tourism halted</b><span>Water sports and other sea-based tourism are suspended. Resorts have been asked to secure water villas, boats and jetties.</span></li>
+  </ul>
+  <div class="lk"><h3>Sri Lanka has already been hit</h3><p>Kaani crossed Sri Lanka earlier this week. Together with monsoon rain, it caused floods that have driven more than 40,000 people from their homes. Nationwide school exams were cancelled. The storm's effects there are now easing.</p></div>
+ </div>
+</section>
+
+<style>
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.acts li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.acts h3{font-size:22px;margin-bottom:6px}
+.acts p{margin:0;font-size:15px;color:var(--soft)}
+</style>
+<section class="band">
+ <div class="wrap">
+  <h2>Stay safe through Friday</h2>
+  <ul class="acts">
+   <li><h3>Stay off the sea</h3><p>Do not travel by boat or ferry, swim or snorkel. Water sports are suspended and sea transport may stop without notice.</p></li>
+   <li><h3>Get away from the shore</h3><p>Storm surge and 11–15 ft waves can push water onto low-lying islands. Move to higher, sturdy buildings if your council advises.</p></li>
+   <li><h3>Secure loose objects</h3><p>Bring in or tie down furniture, roofing sheets and anything the wind can throw. Moor boats well before the core arrives.</p></li>
+   <li><h3>Prepare for outages</h3><p>Charge phones and power banks, keep a torch, drinking water, medicines and food for at least two days.</p></li>
+   <li><h3>Watch for flooding</h3><p>Heavy rain floods streets quickly where drainage is poor. Avoid walking or driving through flood water and keep children away from it.</p></li>
+   <li><h3>Travelling?</h3><p>Flights at Velana International Airport and seaplane transfers may be delayed or cancelled. Check with your airline, resort and tour operator first.</p></li>
+  </ul>
+ </div>
+</section>
+
+<style>
+.sos{background:var(--sea);color:var(--seaink)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-bottom:28px}
+.nums div{border-top:2px solid #3c7a80;padding-top:10px}
+.nums b{display:block;font:700 44px/1 "Barlow Condensed",sans-serif;color:#fff}
+.nums span{font-size:14px;color:#bcd6d2}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 24px;font-size:15px}
+.links a{color:#fff;text-underline-offset:3px}
+.links small{display:block;color:#9fc0bc}
+.sos h3{font-size:24px;margin:8px 0 12px}
+</style>
+<section class="band sos">
+ <div class="wrap">
+  <h2>Emergency numbers in the Maldives</h2>
+  <div class="nums">
+   <div><b>119</b><span>Police</span></div>
+   <div><b>102</b><span>Ambulance</span></div>
+   <div><b>118</b><span>Fire and rescue</span></div>
+   <div><b>191</b><span>MNDF Coast Guard (sea emergencies)</span></div>
+  </div>
+  <h3>Official updates</h3>
+  <div class="links">
+   <div><a href="https://v2.meteorology.gov.mv/">Maldives Meteorological Service</a><small>Alerts and forecasts · X: @MetMaldives</small></div>
+   <div><a href="https://x.com/NDMAmv">National Disaster Management Authority</a><small>Safety advisories · X: @NDMAmv</small></div>
+   <div><a href="https://mausam.imd.gov.in/">India Meteorological Department</a><small>Regional cyclone bulletins for the North Indian Ocean</small></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.src{font-size:14px;color:var(--soft)}
+.src ul{margin:8px 0 0;padding-left:18px;columns:2 280px;column-gap:32px}
+.src li{break-inside:avoid;margin-bottom:6px}
+</style>
+<footer class="band src">
+ <div class="wrap">
+  <strong style="color:var(--ink)">Sources</strong>
+  <ul>
+   <li><a href="https://v2.meteorology.gov.mv/">MMS yellow advisory, 10 Dec</a></li>
+   <li><a href="https://maldivesindependent.com/kaani">Maldives Independent — Kaani tracker</a></li>
+   <li><a href="https://www.goodmorningmaldives.com/live/depression-maldives-cyclonic-storm-december-2026">Good Morning Maldives — IMD bulletin summary</a></li>
+   <li><a href="https://ddindia.co.in/2026/12/cyclone-kaani-has-begun-affecting-the-maldives-with-the-island-nation-on-yellow-alert-and-authorities-stepping-up-safety-measures/">DD India — Kaani begins affecting the Maldives</a></li>
+   <li><a href="https://see.mv/111113">See.mv — Kaani forms 780 km east of Malé</a></li>
+   <li><a href="https://www.arabnews.com/world/maldives-suspends-water-sports-ahead-of-rare-cyclonic-storm-3015862">Arab News — water sports suspended</a></li>
+   <li><a href="https://antigua.news/2026/12/10/cyclone-kaani-maldives-storm-forecast-aviation-warning">Antigua News — Sri Lanka evacuations</a></li>
+   <li><a href="https://mv.usembassy.gov/weather-alert-cyclone-kaani-dec-9/">U.S. Embassy Maldives weather alert</a></li>
+   <li><a href="https://raajje.mv/194763">Raajje.mv — wind forecast and atoll priorities</a></li>
+   <li><a href="https://maldivesindependent.com/environment/maldives-braces-for-cyclone-kaani-85b5">Maldives Independent — Maldives braces for Kaani</a></li>
+   <li><a href="https://edition.mv/news/56455">Edition.mv — school and work-from-home measures</a></li>
+   <li><a href="https://thesun.my/news/maldives-braces-for-rare-cyclone-shuts-schools-and-orders-work-from-home/">The Sun — Sinamalé Bridge closure threshold</a></li>
+   <li><a href="https://www.nst.com.my/world/world/2026/12/1596361/maldives-readies-first-cyclone-nearly-150-years">NST — Sri Lanka displacement and Cyclone Bertrand</a></li>
+   <li><a href="https://wwconemedia.com/cyclone-kaani-nears-maldives-severe-winds-and-very-high-seas-put-island-communities-on-alert/">WWC One Media — airport and health measures</a></li>
+  </ul>
+  <p>The map is a simplified sketch for orientation, not an official track forecast. Emergency numbers are the standard Maldives lines; confirm locally if a call does not connect.</p>
+ </div>
+</footer>
+
+<script>
+{
+const rain=[["Thu 10",2.48,1.80],["Fri 11",1.14,0.87],["Sat 12",0.83,0.52],["Sun 13",0.16,0.22],["Mon 14",0.02,0.01],["Tue 15",0.02,0]];
+const gust=[["Thu 10",29],["Fri 11",27],["Sat 12",23],["Sun 13",19],["Mon 14",18],["Tue 15",19]];
+const rmax=4.5,gmax=35;
+document.getElementById('rain').innerHTML=rain.map(([d,a,b])=>{const t=a+b;return `<div class="row"><span>${d}</span><div class="bar" style="display:flex"><i style="width:${a/rmax*100}%;background:#1f8a8f;border-radius:0"></i><i style="width:${b/rmax*100}%;background:#0d4f58"></i></div><span class="v">${t.toFixed(2)}</span></div>`}).join('')+`<p class="note" style="margin:6px 0 0"><span style="display:inline-block;width:10px;height:10px;background:#1f8a8f;border-radius:2px"></span> Day &nbsp; <span style="display:inline-block;width:10px;height:10px;background:#0d4f58;border-radius:2px"></span> Night</p>`;
+document.getElementById('gust').innerHTML=gust.map(([d,g])=>`<div class="row"><span>${d}</span><div class="bar"><i style="width:${g/gmax*100}%;background:var(--red);opacity:${0.45+g/gmax*0.55}"></i></div><span class="v">${g} mph</span></div>`).join('');
+
+const atolls=[["Haa Alifu",6.95,73.0],["Haa Dhaalu",6.6,73.05],["Shaviyani",6.3,73.2],["Noonu",5.85,73.35],["Raa",5.55,72.95],["Lhaviyani",5.4,73.5],["Baa",5.1,73.05],["Kaafu",4.3,73.45],["Alifu",3.95,72.85],["Vaavu",3.45,73.55],["Faafu",3.2,72.95],["Meemu",2.95,73.5],["Dhaalu",2.8,72.95],["Thaa",2.35,73.1],["Laamu",1.9,73.45],["Gaafu Alifu",0.75,73.3],["Gaafu Dhaalu",0.4,73.15],["Fuvahmulah",-0.3,73.43],["Addu",-0.63,73.15]];
+const labelled=new Set(["Haa Alifu","Raa","Baa","Kaafu","Vaavu","Meemu","Thaa","Laamu","Gaafu Alifu","Addu"]);
+const track=[[3.2,79.6,"8 Dec · named"],[1.6,76.1,"Thu 5:40am · 510 km SE"],[2.6,73.5,"Fri morning · crossing"],[3.3,71.6,"Sun · weakening"]];
+const s=document.getElementById('map');
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const small=W<520,lon0=small?71.2:70.8,lon1=small?77.2:80.4,lat0=-1.2,lat1=7.6;
+ const sc=Math.min(W/(lon1-lon0),H/(lat1-lat0));
+ const ox=(W-(lon1-lon0)*sc)/2,oy=(H-(lat1-lat0)*sc)/2;
+ const X=l=>ox+(l-lon0)*sc,Y=l=>oy+(lat1-l)*sc;
+ let g='<defs><radialGradient id="eye"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".25" stop-color="#ff6a50" stop-opacity=".7"/><stop offset="1" stop-color="#ff6a50" stop-opacity="0"/></radialGradient><marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff6a50"/></marker></defs>';
+ for(let la=0;la<=7;la+=1)g+=`<line x1="0" x2="${W}" y1="${Y(la)}" y2="${Y(la)}" stroke="#ffffff" stroke-opacity=".06"/>`;
+ g+=`<line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="#ffffff" stroke-opacity=".18" stroke-dasharray="4 6"/><text x="8" y="${Y(0)-6}" fill="#9fc0bc" font-size="12">Equator</text>`;
+ const r=Math.max(4,sc*0.16);
+ atolls.forEach(([n,la,lo])=>{g+=`<ellipse cx="${X(lo)}" cy="${Y(la)}" rx="${r*0.8}" ry="${r}" fill="none" stroke="#7fd6cf" stroke-width="2"/><ellipse cx="${X(lo)}" cy="${Y(la)}" rx="${r*0.8}" ry="${r}" fill="#7fd6cf" fill-opacity=".18"/>`;
+  if(labelled.has(n)&&!(small&&["Raa","Thaa","Gaafu Alifu"].includes(n)))g+=`<text x="${X(lo)-r-6}" y="${Y(la)+4}" text-anchor="end" fill="#cfe3e0" font-size="12">${n}</text>`;});
+ g+=`<circle cx="${X(73.51)}" cy="${Y(4.18)}" r="5" fill="#fff"/><text x="${X(73.51)+10}" y="${Y(4.18)+4}" fill="#fff" font-size="13" font-weight="600">Malé</text>`;
+ const pts=track.filter(([,lo])=>lo<=lon1-0.3);
+ const d=pts.map(([la,lo],i)=>(i?'L':'M')+X(lo)+' '+Y(la)).join(' ');
+ g+=`<path d="${d}" fill="none" stroke="#ff6a50" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" marker-end="url(#ar)"/>`;
+ const now=track[1];g+=`<circle cx="${X(now[1])}" cy="${Y(now[0])}" r="${sc*0.75}" fill="url(#eye)"/><g transform="translate(${X(now[1])} ${Y(now[0])})"><path d="M0-14a14 14 0 0 1 12 7l-5 3a8 8 0 0 0-7-4zM0 14a14 14 0 0 1-12-7l5-3a8 8 0 0 0 7 4z" fill="#fff"><animateTransform attributeName="transform" type="rotate" from="0" to="-360" dur="6s" repeatCount="indefinite"/></path><circle r="3" fill="#ff6a50"/></g>`;
+ pts.forEach(([la,lo,t],i)=>{if(small&&i===0)return;const right=i===1||i===0;const tx=right?X(lo)+(i===1?20:10):X(lo)+10;g+=`<circle cx="${X(lo)}" cy="${Y(la)}" r="3.5" fill="#ff6a50"/><text x="${tx}" y="${Y(la)+(i===2?-12:i===1?28:-10)}" fill="#ffd9cf" font-size="12" text-anchor="${i===1&&small?'middle':'start'}">${t}</text>`;});
+ g+=`<text x="${W-10}" y="${H-10}" text-anchor="end" fill="#9fc0bc" font-size="11">Schematic — not an official track</text>`;
+ s.innerHTML=g;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
