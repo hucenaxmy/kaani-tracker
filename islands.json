@@ -9,7 +9,34 @@
    "rain": "~6.9 in",
    "gust": "34 mph",
    "level": 1,
-   "report": "The Met Office expects the heaviest rain and strongest winds between Meemu and Laamu, and IMD has the centre crossing Laamu near Kadhdhoo between Friday morning and noon. At midday the storm was roughly 220–260 km to the east."
+   "report": "The Met Office expects the heaviest rain and strongest winds between Meemu and Laamu, and IMD has the centre crossing Laamu near Kadhdhoo between Friday morning and noon. At midday the storm was roughly 220–260 km to the east.",
+   "days": [
+    {
+     "d": "Thu",
+     "rain": 9.81,
+     "gust": 34
+    },
+    {
+     "d": "Fri",
+     "rain": 0.33,
+     "gust": 23
+    },
+    {
+     "d": "Sat",
+     "rain": 0.51,
+     "gust": 18
+    },
+    {
+     "d": "Sun",
+     "rain": 0.1,
+     "gust": 13
+    },
+    {
+     "d": "Mon",
+     "rain": 0,
+     "gust": 11
+    }
+   ]
   },
   {
    "atoll": "Thaa",
@@ -18,7 +45,34 @@
    "rain": "~9.5 in",
    "gust": "28 mph",
    "level": 1,
-   "report": "Inside the forecast crossing band, with the wettest night of the week ahead. Councils and boat operators were told to finish preparations."
+   "report": "Inside the forecast crossing band, with the wettest night of the week ahead. Councils and boat operators were told to finish preparations.",
+   "days": [
+    {
+     "d": "Thu",
+     "rain": 11.58,
+     "gust": 28
+    },
+    {
+     "d": "Fri",
+     "rain": 0.68,
+     "gust": 23
+    },
+    {
+     "d": "Sat",
+     "rain": 0.55,
+     "gust": 16
+    },
+    {
+     "d": "Sun",
+     "rain": 0.11,
+     "gust": 13
+    },
+    {
+     "d": "Mon",
+     "rain": 0,
+     "gust": 13
+    }
+   ]
   },
   {
    "atoll": "Meemu",
@@ -27,7 +81,34 @@
    "rain": "~8.1 in",
    "gust": "29 mph",
    "level": 1,
-   "report": "Muli had the most rain of any island in the storm's path over the past day, with flooding across the island this morning (local report, unconfirmed). It sits in the zone the Met Office expects to be hit hardest."
+   "report": "Muli had the most rain of any island in the storm's path over the past day, with flooding across the island this morning (local report, unconfirmed). It sits in the zone the Met Office expects to be hit hardest.",
+   "days": [
+    {
+     "d": "Thu",
+     "rain": 10.45,
+     "gust": 29
+    },
+    {
+     "d": "Fri",
+     "rain": 0.95,
+     "gust": 23
+    },
+    {
+     "d": "Sat",
+     "rain": 0.83,
+     "gust": 18
+    },
+    {
+     "d": "Sun",
+     "rain": 0.07,
+     "gust": 13
+    },
+    {
+     "d": "Mon",
+     "rain": 0.01,
+     "gust": 11
+    }
+   ]
   },
   {
    "atoll": "Vaavu",
@@ -36,7 +117,34 @@
    "rain": "~9.2 in",
    "gust": "27 mph",
    "level": 2,
-   "report": "Very heavy rain is forecast tonight. Islands on the eastern rim face the storm first and take the worst of the waves."
+   "report": "Very heavy rain is forecast tonight. Islands on the eastern rim face the storm first and take the worst of the waves.",
+   "days": [
+    {
+     "d": "Thu",
+     "rain": 10.9,
+     "gust": 27
+    },
+    {
+     "d": "Fri",
+     "rain": 1.51,
+     "gust": 24
+    },
+    {
+     "d": "Sat",
+     "rain": 1.11,
+     "gust": 20
+    },
+    {
+     "d": "Sun",
+     "rain": 0.05,
+     "gust": 17
+    },
+    {
+     "d": "Mon",
+     "rain": 0.01,
+     "gust": 12
+    }
+   ]
   },
   {
    "atoll": "Kaafu",
@@ -45,7 +153,34 @@
    "rain": "~8.3 in",
    "gust": "29 mph",
    "level": 2,
-   "report": "Roads in Malé flooded during heavy rain at midday, and the city council is handing out sandbags. The main seaplane operator, TMA, has suspended flights."
+   "report": "Roads in Malé flooded during heavy rain at midday, and the city council is handing out sandbags. The main seaplane operator, TMA, has suspended flights.",
+   "days": [
+    {
+     "d": "Thu",
+     "rain": 7.26,
+     "gust": 29
+    },
+    {
+     "d": "Fri",
+     "rain": 3.05,
+     "gust": 25
+    },
+    {
+     "d": "Sat",
+     "rain": 1.71,
+     "gust": 23
+    },
+    {
+     "d": "Sun",
+     "rain": 0.17,
+     "gust": 17
+    },
+    {
+     "d": "Mon",
+     "rain": 0,
+     "gust": 14
+    }
+   ]
   },
   {
    "atoll": "Gaafu Alifu",
@@ -54,7 +189,34 @@
    "rain": "~0.5 in",
    "gust": "26 mph",
    "level": 3,
-   "report": "South of the main rain band, but gusty, with rough seas."
+   "report": "South of the main rain band, but gusty, with rough seas.",
+   "days": [
+    {
+     "d": "Thu",
+     "rain": 1.23,
+     "gust": 26
+    },
+    {
+     "d": "Fri",
+     "rain": 0.14,
+     "gust": 24
+    },
+    {
+     "d": "Sat",
+     "rain": 0.47,
+     "gust": 14
+    },
+    {
+     "d": "Sun",
+     "rain": 0.07,
+     "gust": 13
+    },
+    {
+     "d": "Mon",
+     "rain": 0.22,
+     "gust": 11
+    }
+   ]
   }
  ]
 }
