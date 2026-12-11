@@ -1,54 +1,54 @@
 {
- "updated": "11 Dec 2026, 16:45 MVT",
+ "updated": "11 Dec 2026, 17:40 MVT",
  "wind": {
   "st": [
    {
     "n": "Hanimaadhoo",
     "a": "Haa Dhaalu",
-    "t": "16:00",
-    "dir": 50,
+    "t": "17:00",
+    "dir": 70,
     "kt": 10,
     "wx": "Haze"
    },
    {
     "n": "Dharavandhoo",
     "a": "Baa",
-    "t": "16:00",
+    "t": "17:00",
     "dir": 60,
-    "kt": 18,
-    "wx": "Breezy, mostly cloudy"
+    "kt": 20,
+    "wx": "Windy, overcast"
    },
    {
     "n": "Velana · Malé",
     "a": "Kaafu",
-    "t": "16:00",
+    "t": "17:00",
     "dir": 80,
-    "kt": 23,
-    "wx": "Storm clouds to the north, showers possible"
+    "kt": 19,
+    "wx": "Storm clouds east and west, showers possible"
    },
    {
     "n": "Kadhdhoo",
     "a": "Laamu",
-    "t": "16:00",
-    "dir": 180,
-    "kt": 7,
-    "wx": "Towering clouds, mostly clear"
+    "t": "17:00",
+    "dir": 190,
+    "kt": 6,
+    "wx": "Towering clouds, mostly cloudy"
    },
    {
     "n": "Kaadedhdhoo",
     "a": "Gaafu Dhaalu",
-    "t": "16:00",
-    "dir": 280,
-    "kt": 11,
-    "wx": "Light rain showers"
+    "t": "17:00",
+    "dir": 260,
+    "kt": 10,
+    "wx": "Towering clouds, mostly cloudy"
    },
    {
     "n": "Gan",
     "a": "Addu",
-    "t": "16:00",
+    "t": "17:00",
     "dir": 290,
-    "kt": 13,
-    "wx": "Storm cloud to the northeast"
+    "kt": 11,
+    "wx": "Storm clouds east and south"
    }
   ]
  },
@@ -56,9 +56,9 @@
   "g": [
    {
     "n": "Hanimaadhoo",
-    "t": "16:22",
-    "now": -0.27,
-    "diff": 0.02,
+    "t": "17:22",
+    "now": -0.4,
+    "diff": 0.01,
     "hi": "02:08",
     "hv": 0.42,
     "lo": "18:56",
@@ -66,9 +66,9 @@
    },
    {
     "n": "Malé · Hulhulé",
-    "t": "16:22",
-    "now": -0.17,
-    "diff": -0.08,
+    "t": "17:22",
+    "now": -0.3,
+    "diff": -0.06,
     "hi": "02:44",
     "hv": 0.39,
     "lo": "19:53",
@@ -76,9 +76,9 @@
    },
    {
     "n": "Gan · Addu",
-    "t": "16:22",
-    "now": 0.13,
-    "diff": 0.01,
+    "t": "17:22",
+    "now": -0.07,
+    "diff": -0.01,
     "hi": "03:20",
     "hv": 0.44,
     "lo": "20:45",
