@@ -1,54 +1,54 @@
 {
- "updated": "11 Dec 2026, 15:45 MVT",
+ "updated": "11 Dec 2026, 16:45 MVT",
  "wind": {
   "st": [
    {
     "n": "Hanimaadhoo",
     "a": "Haa Dhaalu",
-    "t": "15:00",
-    "dir": 70,
-    "kt": 11,
+    "t": "16:00",
+    "dir": 50,
+    "kt": 10,
     "wx": "Haze"
    },
    {
     "n": "Dharavandhoo",
     "a": "Baa",
-    "t": "15:00",
+    "t": "16:00",
     "dir": 60,
-    "kt": 22,
+    "kt": 18,
     "wx": "Breezy, mostly cloudy"
    },
    {
     "n": "Velana · Malé",
     "a": "Kaafu",
-    "t": "15:00",
+    "t": "16:00",
     "dir": 80,
-    "kt": 21,
-    "wx": "Storm cloud to the NNW, showers possible"
+    "kt": 23,
+    "wx": "Storm clouds to the north, showers possible"
    },
    {
     "n": "Kadhdhoo",
     "a": "Laamu",
-    "t": "15:00",
+    "t": "16:00",
     "dir": 180,
-    "kt": 5,
-    "wx": "Mostly clear"
+    "kt": 7,
+    "wx": "Towering clouds, mostly clear"
    },
    {
     "n": "Kaadedhdhoo",
     "a": "Gaafu Dhaalu",
-    "t": "15:00",
-    "dir": 260,
-    "kt": 9,
-    "wx": "Towering clouds, mostly cloudy"
+    "t": "16:00",
+    "dir": 280,
+    "kt": 11,
+    "wx": "Light rain showers"
    },
    {
     "n": "Gan",
     "a": "Addu",
-    "t": "15:00",
+    "t": "16:00",
     "dir": 290,
-    "kt": 12,
-    "wx": "Towering clouds nearby"
+    "kt": 13,
+    "wx": "Storm cloud to the northeast"
    }
   ]
  },
@@ -56,8 +56,8 @@
   "g": [
    {
     "n": "Hanimaadhoo",
-    "t": "15:22",
-    "now": -0.12,
+    "t": "16:22",
+    "now": -0.27,
     "diff": 0.02,
     "hi": "02:08",
     "hv": 0.42,
@@ -66,8 +66,8 @@
    },
    {
     "n": "Malé · Hulhulé",
-    "t": "15:22",
-    "now": -0.03,
+    "t": "16:22",
+    "now": -0.17,
     "diff": -0.08,
     "hi": "02:44",
     "hv": 0.39,
@@ -76,9 +76,9 @@
    },
    {
     "n": "Gan · Addu",
-    "t": "15:22",
-    "now": 0.21,
-    "diff": -0.02,
+    "t": "16:22",
+    "now": 0.13,
+    "diff": 0.01,
     "hi": "03:20",
     "hv": 0.44,
     "lo": "20:45",
