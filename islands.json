@@ -1,220 +1,220 @@
 {
- "updated": "10 Dec 2026, 22:40 MVT",
- "note": "Gusts and surges are the Maldives Meteorological Service's official forecast for each zone (Cyclone Kaani Bulletin No 2, 16:30 10 Dec), from midnight tonight. Rain totals (tonight and Friday daytime) and the five-day charts are weather-model forecasts for one island in each atoll, so treat them as a sign of flood risk rather than exact amounts.",
+ "updated": "11 Dec 2026, 15:45 MVT",
+ "note": "MET's red warning was lifted at 13:00 Friday and it has issued no new zone forecast since Cyclone Kaani Bulletin No 2 (16:47 10 Dec), so the gust column now shows the weather-model maximum gust for the next 24 hours. Rain totals (next 24 hours) and the five-day charts are weather-model forecasts (Open-Meteo) for one island in each atoll, so treat them as a sign of flood risk rather than exact amounts.",
  "rows": [
   {
    "atoll": "Laamu",
    "island": "Fonadhoo",
-   "now": "Red warning",
-   "rain": "~6.9 in",
-   "gust": "80 mph",
-   "level": 1,
-   "report": "Under the Met Office red warning until 07:00 Friday: sustained 68–75 mph, gusts to 80 mph and storm surge, with the centre about 50 km away at 20:00 (JTWC) and crossing near Kadhdhoo expected overnight. Kadhdhoo airport reported 18-knot winds gusting 29 knots with storm clouds all around at 21:55. The government has declared a national disaster; Isdhoo's roads flooded in the afternoon rain and about 400 people have moved into the island school (local report, unconfirmed).",
+   "now": "Recovering",
+   "rain": "~0.48 in",
+   "gust": "19 mph",
+   "level": 4,
+   "report": "Kaani's centre crossed near Kadhdhoo between about 01:30 and 02:30 Friday and has moved away west; MET lifted the red warning at 13:00. Kadhdhoo airport logged 190.6 mm of rain in the 24 hours to 08:00, among the highest in the country (MET). Flooding was reported in Isdhoo, Kalaidhoo, Maabaidhoo, Fonadhoo, Kunahandhoo and Gan; NDMA reports no deaths or injuries and councils are assessing damage (local report, unconfirmed).",
    "days": [
     {
-     "d": "Thu",
-     "rain": 9.81,
-     "gust": 34
-    },
-    {
      "d": "Fri",
-     "rain": 0.33,
-     "gust": 23
+     "rain": 0.87,
+     "gust": 43
     },
     {
      "d": "Sat",
-     "rain": 0.51,
-     "gust": 18
+     "rain": 0.42,
+     "gust": 19
     },
     {
      "d": "Sun",
-     "rain": 0.1,
-     "gust": 13
+     "rain": 0.82,
+     "gust": 17
     },
     {
      "d": "Mon",
-     "rain": 0,
-     "gust": 11
+     "rain": 0.05,
+     "gust": 13
+    },
+    {
+     "d": "Tue",
+     "rain": 0.27,
+     "gust": 21
     }
    ]
   },
   {
    "atoll": "Thaa",
    "island": "Veymandoo",
-   "now": "Red warning",
-   "rain": "~9.5 in",
-   "gust": "80 mph",
-   "level": 1,
-   "report": "Under the Met Office red warning until 07:00 Friday, with IMD's track passing just north of Laamu from around midnight to dawn. About 80% of Thimarafushi's residents have moved into the school, and Madifushi flooded after heavy rain this evening (local reports, unconfirmed). Sea travel is halted until 5pm Friday.",
+   "now": "Roof damage",
+   "rain": "~0.43 in",
+   "gust": "20 mph",
+   "level": 4,
+   "report": "Red warning lifted at 13:00 Friday as the storm moved west of the atoll. Roofs were torn off Vilufushi's health centre, school and homes, a waterspout damaged roofs in Madifushi, and Kinbidhoo's shelter school flooded (local report, unconfirmed). Flooding was also reported in Thimarafushi, Guraidhoo and Kandoodhoo (local report, unconfirmed).",
    "days": [
     {
-     "d": "Thu",
-     "rain": 11.58,
-     "gust": 28
-    },
-    {
      "d": "Fri",
-     "rain": 0.68,
-     "gust": 23
+     "rain": 0.49,
+     "gust": 39
     },
     {
      "d": "Sat",
-     "rain": 0.55,
-     "gust": 16
+     "rain": 0.44,
+     "gust": 21
     },
     {
      "d": "Sun",
-     "rain": 0.11,
-     "gust": 13
+     "rain": 0.5,
+     "gust": 19
     },
     {
      "d": "Mon",
-     "rain": 0,
-     "gust": 13
+     "rain": 0.1,
+     "gust": 14
+    },
+    {
+     "d": "Tue",
+     "rain": 0.48,
+     "gust": 15
     }
    ]
   },
   {
    "atoll": "Meemu",
    "island": "Muli",
-   "now": "Red warning",
-   "rain": "~8.1 in",
-   "gust": "80 mph",
-   "level": 1,
-   "report": "Under the Met Office red warning until 07:00 Friday: gusts to 80 mph, very rough seas and storm surge. Muli had the country's highest 24-hour rainfall to 08:00 today, 94.8 mm (MET). Heavy rain has flooded Veyvah, where channels were dug to drain it and two shelters are ready (local report, unconfirmed).",
+   "now": "Easing",
+   "rain": "~0.16 in",
+   "gust": "28 mph",
+   "level": 3,
+   "report": "Red warning lifted at 13:00 Friday; the atoll is now under MET's white alert for strong winds gusting to 40 mph and rough seas until 20:00. Muli recorded 93.2 mm of rain in the 24 hours to 08:00 (MET). No damage has been reported here so far.",
    "days": [
     {
-     "d": "Thu",
-     "rain": 10.45,
-     "gust": 29
-    },
-    {
      "d": "Fri",
-     "rain": 0.95,
-     "gust": 23
+     "rain": 0.19,
+     "gust": 40
     },
     {
      "d": "Sat",
-     "rain": 0.83,
-     "gust": 18
+     "rain": 0.69,
+     "gust": 25
     },
     {
      "d": "Sun",
-     "rain": 0.07,
-     "gust": 13
+     "rain": 0.35,
+     "gust": 21
     },
     {
      "d": "Mon",
-     "rain": 0.01,
-     "gust": 11
+     "rain": 0.03,
+     "gust": 17
+    },
+    {
+     "d": "Tue",
+     "rain": 0.18,
+     "gust": 14
     }
    ]
   },
   {
    "atoll": "Vaavu",
    "island": "Felidhoo",
-   "now": "Orange warning",
-   "rain": "~9.2 in",
-   "gust": "65 mph",
-   "level": 2,
-   "report": "Met Office forecast from midnight: 40–55 mph, gusts to 65 mph, surges of 8–10 ft; covered by the nationwide orange warning until 02:00. Rakeedhoo had 48.3 mm of rain in the 24 hours to 08:00 (MET). Boats are barred from sailing until 5pm Friday.",
+   "now": "Rough seas",
+   "rain": "~0.88 in",
+   "gust": "33 mph",
+   "level": 3,
+   "report": "Under MET's white alert until 20:00 Friday: winds of 22–27 mph gusting to 40 mph and rough seas. Rakeedhoo recorded 73.7 mm of rain in the 24 hours to 08:00 (MET). No damage reported so far.",
    "days": [
     {
-     "d": "Thu",
-     "rain": 10.9,
-     "gust": 27
-    },
-    {
      "d": "Fri",
-     "rain": 1.51,
-     "gust": 24
+     "rain": 0.59,
+     "gust": 36
     },
     {
      "d": "Sat",
-     "rain": 1.11,
-     "gust": 20
+     "rain": 1.23,
+     "gust": 32
     },
     {
      "d": "Sun",
-     "rain": 0.05,
-     "gust": 17
+     "rain": 0.39,
+     "gust": 23
     },
     {
      "d": "Mon",
      "rain": 0.01,
-     "gust": 12
+     "gust": 18
+    },
+    {
+     "d": "Tue",
+     "rain": 0.26,
+     "gust": 16
     }
    ]
   },
   {
    "atoll": "Kaafu",
    "island": "Malé",
-   "now": "Shelters open",
-   "rain": "~8.3 in",
-   "gust": "45 mph",
+   "now": "Cleaning up",
+   "rain": "~0.52 in",
+   "gust": "34 mph",
    "level": 3,
-   "report": "Met Office forecast from midnight: 25–30 mph, gusts to 45 mph, surges of 7–9 ft; at 21:51 Velana airport reported a thunderstorm with 20-knot winds gusting 30 knots, and the Hulhulé tide gauge was still at its normal level at 22:27. Large waves and surging water were seen on the Hulhumalé waterfront this evening, with MET expecting conditions to worsen overnight (local report, unconfirmed). Shelters are open at Aminiyya School (Malé), Rehendhi and Salahuddin schools (Hulhumalé) and Muhiyyuddin School (Villimalé).",
+   "report": "Under MET's white alert until 20:00 Friday; Velana airport had 21-knot easterly winds with a storm cloud to the north-northwest at 15:00, and the Hulhulé tide gauge is close to normal. Swells and rain flooded parts of Malé, Hulhumalé and Villimalé overnight, worst in the industrial zone, and a fishing boat capsized off southern Malé; soldiers pumped roads dry (local report, unconfirmed).",
    "days": [
     {
-     "d": "Thu",
-     "rain": 7.26,
-     "gust": 29
-    },
-    {
      "d": "Fri",
-     "rain": 3.05,
-     "gust": 25
+     "rain": 1.78,
+     "gust": 38
     },
     {
      "d": "Sat",
-     "rain": 1.71,
-     "gust": 23
+     "rain": 0.61,
+     "gust": 33
     },
     {
      "d": "Sun",
-     "rain": 0.17,
-     "gust": 17
+     "rain": 0.65,
+     "gust": 24
     },
     {
      "d": "Mon",
-     "rain": 0,
-     "gust": 14
+     "rain": 0.06,
+     "gust": 18
+    },
+    {
+     "d": "Tue",
+     "rain": 0.15,
+     "gust": 17
     }
    ]
   },
   {
    "atoll": "Gaafu Alifu",
    "island": "Villingili",
-   "now": "Airports closed",
-   "rain": "~0.5 in",
-   "gust": "65 mph",
-   "level": 2,
-   "report": "Met Office forecast from midnight: 40–55 mph, gusts to 65 mph, surges of 8–10 ft, on the southern side of the track. Southern airports are closed under a notice to airmen.",
+   "now": "Recovering",
+   "rain": "~0.15 in",
+   "gust": "24 mph",
+   "level": 4,
+   "report": "On the far side of the track and now outside any MET alert; Kaadedhdhoo airport reported 9-knot winds at 15:00. Southern airports were closed under a notice to airmen during the storm, with no reopening confirmed yet. No damage reported here.",
    "days": [
     {
-     "d": "Thu",
-     "rain": 1.23,
-     "gust": 26
-    },
-    {
      "d": "Fri",
-     "rain": 0.14,
-     "gust": 24
+     "rain": 0.49,
+     "gust": 38
     },
     {
      "d": "Sat",
-     "rain": 0.47,
-     "gust": 14
+     "rain": 0.09,
+     "gust": 17
     },
     {
      "d": "Sun",
-     "rain": 0.07,
-     "gust": 13
+     "rain": 0.06,
+     "gust": 12
     },
     {
      "d": "Mon",
-     "rain": 0.22,
-     "gust": 11
+     "rain": 0.08,
+     "gust": 16
+    },
+    {
+     "d": "Tue",
+     "rain": 0.52,
+     "gust": 14
     }
    ]
   }
