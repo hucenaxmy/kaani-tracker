@@ -1,46 +1,54 @@
 {
- "updated": "10 Dec 2026, 22:40 MVT",
+ "updated": "11 Dec 2026, 15:45 MVT",
  "wind": {
   "st": [
    {
     "n": "Hanimaadhoo",
     "a": "Haa Dhaalu",
-    "t": "22:00",
-    "dir": 20,
-    "kt": 4,
+    "t": "15:00",
+    "dir": 70,
+    "kt": 11,
     "wx": "Haze"
+   },
+   {
+    "n": "Dharavandhoo",
+    "a": "Baa",
+    "t": "15:00",
+    "dir": 60,
+    "kt": 22,
+    "wx": "Breezy, mostly cloudy"
    },
    {
     "n": "Velana · Malé",
     "a": "Kaafu",
-    "t": "21:51",
-    "dir": 50,
-    "kt": 20,
-    "wx": "Thunderstorm, light rain, gusts 30 kt; storm gusts to 74 km/h possible"
+    "t": "15:00",
+    "dir": 80,
+    "kt": 21,
+    "wx": "Storm cloud to the NNW, showers possible"
    },
    {
     "n": "Kadhdhoo",
     "a": "Laamu",
-    "t": "21:55",
-    "dir": 250,
-    "kt": 18,
-    "wx": "Light rain, storm clouds all around, gusts 29 kt"
+    "t": "15:00",
+    "dir": 180,
+    "kt": 5,
+    "wx": "Mostly clear"
    },
    {
     "n": "Kaadedhdhoo",
     "a": "Gaafu Dhaalu",
-    "t": "22:00",
-    "dir": 310,
-    "kt": 16,
-    "wx": "Light rain, storm clouds nearby"
+    "t": "15:00",
+    "dir": 260,
+    "kt": 9,
+    "wx": "Towering clouds, mostly cloudy"
    },
    {
     "n": "Gan",
     "a": "Addu",
-    "t": "22:00",
-    "dir": 320,
-    "kt": 11,
-    "wx": "Light rain, towering clouds; storm gusts to 65 km/h possible"
+    "t": "15:00",
+    "dir": 290,
+    "kt": 12,
+    "wx": "Towering clouds nearby"
    }
   ]
  },
@@ -48,33 +56,33 @@
   "g": [
    {
     "n": "Hanimaadhoo",
-    "t": "22:27",
-    "now": 0.05,
-    "diff": 0.01,
-    "hi": "01:40",
-    "hv": 0.43,
-    "lo": "07:51",
-    "lv": -0.1
+    "t": "15:22",
+    "now": -0.12,
+    "diff": 0.02,
+    "hi": "02:08",
+    "hv": 0.42,
+    "lo": "18:56",
+    "lv": -0.51
    },
    {
     "n": "Malé · Hulhulé",
-    "t": "22:27",
-    "now": -0.14,
-    "diff": -0.02,
-    "hi": "02:15",
-    "hv": 0.4,
-    "lo": "08:20",
-    "lv": -0.21
+    "t": "15:22",
+    "now": -0.03,
+    "diff": -0.08,
+    "hi": "02:44",
+    "hv": 0.39,
+    "lo": "19:53",
+    "lv": -0.47
    },
    {
     "n": "Gan · Addu",
-    "t": "22:27",
-    "now": -0.28,
-    "diff": 0.02,
-    "hi": "02:52",
-    "hv": 0.45,
-    "lo": "08:56",
-    "lv": -0.29
+    "t": "15:22",
+    "now": 0.21,
+    "diff": -0.02,
+    "hi": "03:20",
+    "hv": 0.44,
+    "lo": "20:45",
+    "lv": -0.53
    }
   ]
  },
