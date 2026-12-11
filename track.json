@@ -1,5 +1,5 @@
 {
- "updated": "11 Dec 2026, 15:45 MVT",
+ "updated": "11 Dec 2026, 16:45 MVT",
  "fix": "IMD 11:00 MVT · JTWC final warning 14:00 MVT",
  "alert": {
   "l": "white",
@@ -86,7 +86,7 @@
   {
    "la": 2.5,
    "lo": 71.4,
-   "t": "Fri 11pm · depression",
+   "t": "Fri 11pm · weakening",
    "dx": 4,
    "dy": -14,
    "a": "end",
