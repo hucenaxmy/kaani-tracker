@@ -1,12 +1,12 @@
 {
- "updated": "10 Dec 2026, 22:40 MVT",
- "fix": "JTWC 20:00 MVT · IMD track 20:15 MVT",
+ "updated": "11 Dec 2026, 15:45 MVT",
+ "fix": "IMD 11:00 MVT · JTWC final warning 14:00 MVT",
  "alert": {
-  "l": "red",
-  "t": "Red warning",
-  "a": "Meemu, Dhaalu, Thaa, Laamu",
-  "m": "Landfall within hours: winds 68–75 mph gusting 80, storm surge and flooding · Meemu, Dhaalu, Thaa, Laamu",
-  "u": "Until 07:00 Fri"
+  "l": "white",
+  "t": "White alert",
+  "a": "Raa to Meemu",
+  "m": "Red warning lifted; strong winds gusting to 40 mph and rough seas · Raa to Meemu",
+  "u": "Until 20:00 tonight"
  },
  "track": [
   {
@@ -52,39 +52,41 @@
   {
    "la": 1.6,
    "lo": 73.9,
-   "t": "Thu 8pm · 50 km SE",
-   "dx": 36,
-   "dy": 30,
-   "now": true
-  },
-  {
-   "la": 1.8,
-   "lo": 73.8,
-   "t": "Thu 11pm · off Laamu",
+   "t": "",
    "dx": 8,
-   "dy": -14,
-   "fc": true
+   "dy": 18,
+   "hideSmall": true
   },
   {
    "la": 1.9,
-   "lo": 73,
+   "lo": 73.5,
    "t": "",
-   "dx": 4,
-   "dy": 20,
-   "fc": true
+   "dx": 8,
+   "dy": 18,
+   "hideSmall": true
   },
   {
-   "la": 2.1,
-   "lo": 72.2,
-   "t": "",
-   "dx": 4,
-   "dy": 20,
-   "fc": true
+   "la": 2.3,
+   "lo": 72.4,
+   "t": "Fri 11am · now",
+   "dx": -10,
+   "dy": 38,
+   "now": true,
+   "a": "end"
   },
   {
-   "la": 2.2,
-   "lo": 71.5,
-   "t": "Fri 5pm · weaker",
+   "la": 2.4,
+   "lo": 71.9,
+   "t": "Fri 5pm",
+   "dx": -8,
+   "dy": 20,
+   "fc": true,
+   "a": "end"
+  },
+  {
+   "la": 2.5,
+   "lo": 71.4,
+   "t": "Fri 11pm · depression",
    "dx": 4,
    "dy": -14,
    "a": "end",
@@ -108,6 +110,14 @@
   {
    "at": "2026-12-11T12:00:00+05:00",
    "l": "Weakening to a cyclonic storm (IMD)"
+  },
+  {
+   "at": "2026-12-11T20:00:00+05:00",
+   "l": "White alert ends, Raa to Meemu (MET)"
+  },
+  {
+   "at": "2026-12-12T05:00:00+05:00",
+   "l": "Weakens to a depression (IMD)"
   }
  ]
 }
