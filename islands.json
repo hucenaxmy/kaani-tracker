@@ -1,5 +1,5 @@
 {
- "updated": "11 Dec 2026, 15:45 MVT",
+ "updated": "11 Dec 2026, 16:45 MVT",
  "note": "MET's red warning was lifted at 13:00 Friday and it has issued no new zone forecast since Cyclone Kaani Bulletin No 2 (16:47 10 Dec), so the gust column now shows the weather-model maximum gust for the next 24 hours. Rain totals (next 24 hours) and the five-day charts are weather-model forecasts (Open-Meteo) for one island in each atoll, so treat them as a sign of flood risk rather than exact amounts.",
  "rows": [
   {
@@ -45,7 +45,7 @@
    "rain": "~0.43 in",
    "gust": "20 mph",
    "level": 4,
-   "report": "Red warning lifted at 13:00 Friday as the storm moved west of the atoll. Roofs were torn off Vilufushi's health centre, school and homes, a waterspout damaged roofs in Madifushi, and Kinbidhoo's shelter school flooded (local report, unconfirmed). Flooding was also reported in Thimarafushi, Guraidhoo and Kandoodhoo (local report, unconfirmed).",
+   "report": "Red warning lifted at 13:00 Friday as the storm moved west of the atoll. Roofs were torn off Vilufushi's health centre, school and homes, a waterspout damaged roofs in Madifushi, and Kinbidhoo's shelter school flooded (local report, unconfirmed). Flooding damaged 12 homes in Thimarafushi, five now uninhabitable, and farms were damaged in Kandoodhoo (local report, unconfirmed).",
    "days": [
     {
      "d": "Fri",
@@ -153,7 +153,7 @@
    "rain": "~0.52 in",
    "gust": "34 mph",
    "level": 3,
-   "report": "Under MET's white alert until 20:00 Friday; Velana airport had 21-knot easterly winds with a storm cloud to the north-northwest at 15:00, and the Hulhulé tide gauge is close to normal. Swells and rain flooded parts of Malé, Hulhumalé and Villimalé overnight, worst in the industrial zone, and a fishing boat capsized off southern Malé; soldiers pumped roads dry (local report, unconfirmed).",
+   "report": "Under MET's white alert until 20:00 Friday; Velana airport had 23-knot easterly winds with storm clouds to the north at 16:00, and the Hulhulé tide gauge is close to normal. Swells and rain flooded parts of Malé, Hulhumalé and Villimalé overnight, worst in the industrial zone, and a fishing boat capsized off southern Malé; soldiers pumped roads dry (local report, unconfirmed).",
    "days": [
     {
      "d": "Fri",
@@ -189,7 +189,7 @@
    "rain": "~0.15 in",
    "gust": "24 mph",
    "level": 4,
-   "report": "On the far side of the track and now outside any MET alert; Kaadedhdhoo airport reported 9-knot winds at 15:00. Southern airports were closed under a notice to airmen during the storm, with no reopening confirmed yet. No damage reported here.",
+   "report": "On the far side of the track and now outside any MET alert; Kaadedhdhoo airport reported 11-knot winds and light showers at 16:00. Southern airports were closed under a notice to airmen during the storm, with no reopening confirmed yet. No damage reported here.",
    "days": [
     {
      "d": "Fri",
